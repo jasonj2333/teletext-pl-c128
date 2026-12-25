@@ -84,3 +84,9 @@ Konwerter PHP i program na C128 (64tass) zostały napisane od nowa dla polskiej 
 
 Projekt nie jest związany z TVP ani Polsatem. Treść telegazet należy do nadawców i nie jest częścią tego repozytorium.
 Strony są trzymane w `cache/` przez 60 sekund, żeby nie obciążać ich serwerów.
+
+## Licencja
+
+Kod tego projektu jest na licencji BSD 2-Clause (plik `LICENSE`). Elementy z projektów wymienionych w sekcji
+[Pochodzenie](#pochodzenie) pozostają własnością ich autorów, na licencji z pliku `dane/LICENCJA-teletext-c128.txt`.
+Licencja nie obejmuje treści telegazet.
