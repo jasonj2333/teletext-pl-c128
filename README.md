@@ -1,5 +1,8 @@
 # Telegazeta C128 – konwerter
 
+> Projekt powstał na podstawie [teletext-c128](https://github.com/The8BitTheory/teletext-c128), przeglądarki
+> niemieckiego ARD-Text na C128, której autorem jest The8BitTheory (Martin Goodwell). Szczegóły: [Pochodzenie](#pochodzenie).
+
 Pobiera polską telegazetę (TVP1, TVP2, Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
 w Commodore 128 z WiC64. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
 
@@ -36,8 +39,6 @@ zły adres, zapora Windows); „Brak odpowiedzi” – minął czas; „Zły adr
 Budowanie: `php c128/buduj.php http://<IP>/telegazeta-c128`. Używa 64tass i c1541 (z VICE); ścieżki można podać
 w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietkę od nowa.
 
-Obsługa WiC64 i ustawienia VDC są napisane na podstawie projektów teletext-c128 i wic64-library.
-
 ## Pakiet (zawsze 6656 bajtów, HTTP 200)
 
 | Bajt | Długość | Zawartość |
@@ -65,6 +66,21 @@ oraz części liter o podwójnej wysokości i szerokości. Pierwszy wzór to kod
 
 ## Pochodzenie
 
-`dane/czcionka-ascii.bin` pochodzi z projektu [teletext-c128](https://github.com/The8BitTheory/teletext-c128)
-(licencja w `dane/LICENCJA-teletext-c128.txt`). Treść telegazet należy do nadawców. Strony są trzymane w `cache/`
-przez 60 sekund, żeby nie obciążać ich serwerów.
+**[teletext-c128](https://github.com/The8BitTheory/teletext-c128)** – The8BitTheory (Martin Goodwell), 2025.
+Stamtąd pochodzą:
+
+- pomysł i sposób działania przeglądarki telegazety na VDC i WiC64,
+- czcionka 16×9 w `dane/czcionka-ascii.bin` (znaki ASCII, bez zmian; polskie litery są dorysowane na jej podstawie),
+- ustawienia rejestrów VDC i przypisanie kolorów,
+- układ zestawu znaków i położenie danych strony (przesunięcia 0, 1000, 1001 i 1024).
+
+**[wic64-library](https://github.com/WiC64-Team/wic64-library)** – Henning Liebenau, 2023.
+Na jej podstawie napisana jest obsługa protokołu WiC64 w `c128/telegazeta.asm`.
+
+Oba projekty są na licencji BSD 2-Clause. Jej pełny tekst jest w `dane/LICENCJA-teletext-c128.txt`; dołącz go również
+wtedy, gdy udostępniasz samą dyskietkę D64.
+
+Konwerter PHP i program na C128 (64tass) zostały napisane od nowa dla polskiej telegazety, z pomocą Claude Code.
+
+Projekt nie jest związany z TVP ani Polsatem. Treść telegazet należy do nadawców i nie jest częścią tego repozytorium.
+Strony są trzymane w `cache/` przez 60 sekund, żeby nie obciążać ich serwerów.

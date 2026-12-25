@@ -1,6 +1,11 @@
 ; Telegazeta C128 - przegladarka polskiej telegazety (VDC 64 KB + WiC64)
 ; Skladnia 64tass, plik w UTF-8 (opcja -a). Budowanie: php c128/buduj.php
-; Protokol WiC64 i ustawienia VDC wg projektu teletext-c128 (The8BitTheory) i wic64-library.
+;
+; Na podstawie projektow (licencja BSD 2-Clause, tekst w dane/LICENCJA-teletext-c128.txt):
+; - teletext-c128, The8BitTheory (Martin Goodwell), 2025: czcionka 16x9, ustawienia VDC, uklad danych
+;   https://github.com/The8BitTheory/teletext-c128
+; - wic64-library, Copyright 2023 Henning Liebenau: protokol WiC64
+;   https://github.com/WiC64-Team/wic64-library
 
         .cpu "6502"
 
