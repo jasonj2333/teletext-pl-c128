@@ -77,6 +77,8 @@ $zly = Telegazeta::przetworz(['status' => 0, 'png' => 'śmieci', 'htm' => ''], '
 sprawdz('uszkodzony obrazek: status 2', ord($zly['pakiet'][963]), 2);
 
 sprawdz('parametry poprawne', Telegazeta::parametry(['k' => '3', 's' => '250', 'p' => '07']), ['3', 250, 7]);
+sprawdz('kanał TVP Sport', Telegazeta::parametry(['k' => '4', 's' => '265', 'p' => '2']), ['4', 265, 2]);
+sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '5'])[0], '1');
 sprawdz('parametry błędne', Telegazeta::parametry(['k' => '../x', 's' => '999', 'p' => ['1']]), ['1', 100, 1]);
 sprawdz('nawigacja Polsatu', Zrodlo::nawigacja('<a href="../200/200_0001.htm">next</a>', 199, 1)['nastepna'], 200);
 

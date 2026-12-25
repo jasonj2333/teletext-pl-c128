@@ -11,6 +11,7 @@ final class Zrodlo
         '1' => ['nazwa' => 'TVP1', 'url' => 'https://telegazeta.pl/sync/ncexp/TG1/'],
         '2' => ['nazwa' => 'TVP2', 'url' => 'https://telegazeta.pl/sync/ncexp/TG2/'],
         '3' => ['nazwa' => 'Polsat', 'url' => 'http://gazetatvpolsat.pl/'],
+        '4' => ['nazwa' => 'TVP Sport', 'url' => 'https://telegazeta.pl/sync/ncexp/SPO/'],
     ];
 
     public function __construct(private string $cache, private int $ttl = 60)

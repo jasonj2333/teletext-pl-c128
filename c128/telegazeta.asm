@@ -172,7 +172,7 @@ klawisze
         .byte $13, $52, $0d     ; HOME, R, RETURN
         .byte $4b               ; K
         .byte $85, $86, $87, $88 ; F1 F3 F5 F7
-        .byte $89, $8a, $8b     ; F2 F4 F6
+        .byte $89, $8a, $8b, $8c ; F2 F4 F6 F8
         .byte $48, $41, $58, $14 ; H, A, X, DEL
         .byte 0
 akcje   .word podplus, podplus, podminus, podminus
@@ -180,7 +180,7 @@ akcje   .word podplus, podplus, podminus, podminus
         .word strona100, pobierz, pobierz
         .word nastkanal
         .word przyc1, przyc2, przyc3, przyc4
-        .word kanal1, kanal2, kanal3
+        .word kanal1, kanal2, kanal3, kanal4
         .word pomoc, adres_edycja, wyjscie, pokaz_stan
 fkody   .byte $85, $89, $86, $8a, $87, $8b, $88, $8c
 
@@ -313,13 +313,15 @@ zn_brak sec
 nastkanal
         ldx kanal
         inx
-        cpx #'4'
+        cpx #'5'
         bcc ustkanal
 kanal1  ldx #'1'
         .byte $2c
 kanal2  ldx #'2'
         .byte $2c
 kanal3  ldx #'3'
+        .byte $2c
+kanal4  ldx #'4'
 ustkanal
         stx kanal
         jmp strona100
@@ -1418,7 +1420,7 @@ nazly   sec
         rts
 
 ; --- teksty -----------------------------------------------------------------
-nazwy   .text "TVP1  TVP2  Polsat"
+nazwy   .text "TVP1  TVP2  PolsatSport "
 setka   .text "100"
 t_pusty .byte 0
 t_pobieram .text "Pobieram...", 0
@@ -1457,9 +1459,9 @@ e_pomoc .byte 0, 12, ZOLTY
         .byte 8, 13, BIALY
         .text "następny kanał", 0
         .byte 9, 1, CYJAN
-        .text "F2 F4 F6", 0
+        .text "F2 F4 F6 F8", 0
         .byte 9, 13, BIALY
-        .text "TVP1, TVP2, Polsat", 0
+        .text "TVP1, TVP2, Polsat, Sport", 0
         .byte 11, 1, CYJAN
         .text "F1 F3 F5 F7", 0
         .byte 11, 13, CZERW
@@ -1566,9 +1568,9 @@ e_vic   .byte 0, 12, 7
         .byte 8, 13, 1
         .text "następny kanał", 0
         .byte 9, 1, 3
-        .text "F2 F4 F6", 0
+        .text "F2 F4 F6 F8", 0
         .byte 9, 13, 1
-        .text "TVP1, TVP2, Polsat", 0
+        .text "TVP1, TVP2, Polsat, Sport", 0
         .byte 11, 1, 1
         .text "Kolorowe przyciski:", 0
         .byte 12, 1, 10

@@ -3,11 +3,11 @@
 > Projekt powstał na podstawie [teletext-c128](https://github.com/The8BitTheory/teletext-c128), przeglądarki
 > niemieckiego ARD-Text na C128, której autorem jest The8BitTheory (Martin Goodwell). Szczegóły: [Pochodzenie](#pochodzenie).
 
-Pobiera polską telegazetę (TVP1, TVP2, Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
+Pobiera polską telegazetę (TVP1, TVP2, TVP Sport, Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
 w Commodore 128 z WiC64. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
 
 - `index.php` – podgląd w przeglądarce: obraz złożony z pakietu obok oryginału
-- `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat; `s`: 100–899; `p`: podstrona)
+- `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport; `s`: 100–899; `p`: podstrona)
 - `php testy/test.php` – testy (bez internetu)
 
 C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<IP>/telegazeta-c128/strona.php?...`
@@ -27,7 +27,7 @@ ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 | HOME | strona 100 |
 | R, RETURN | pobierz ponownie |
 | K | następny kanał |
-| F2, F4, F6 | TVP1, TVP2, Polsat |
+| F2, F4, F6, F8 | TVP1, TVP2, Polsat, TVP Sport |
 | F1, F3, F5, F7 | kolorowe przyciski z dolnego wiersza strony, od lewej |
 | H | pomoc |
 | A | adres konwertera (zapisywany na dyskietce w pliku `ADRES`) |
