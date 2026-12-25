@@ -15,7 +15,8 @@ C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<
 ## Program na C128
 
 Potrzebne: C128 z 64 KB pamięci VDC, monitor 80-kolumnowy (RGBI) i WiC64 z nowym firmware (2.x).
-Dyskietka: `c128/build/telegazeta.d64`. W trybie 128 wpisz `RUN"TELEGAZETA"` i przełącz monitor na 80 kolumn.
+Gotowa dyskietka: `telegazeta.d64`. W trybie 128 wpisz `RUN"TELEGAZETA"` i przełącz monitor na 80 kolumn.
+Dyskietka ma wpisany adres z sieci autora, więc uruchom własny konwerter i podaj jego adres klawiszem A.
 Na drugim monitorze (40 kolumn, VIC) widać listę klawiszy i adres konwertera. Na czas pobierania i rysowania strony
 ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 
