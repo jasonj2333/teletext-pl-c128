@@ -1,5 +1,6 @@
 ; Telegazeta C128 - przegladarka polskiej telegazety (VDC 64 KB + WiC64 albo Ultimate II+)
 ; Skladnia 64tass, plik w UTF-8 (opcja -a). Budowanie: php c128/buduj.php
+; Z opcja -D TEENSY=1 powstaje osobna wersja dla karty TeensyROM (zamiast WiC64 i Ultimate).
 ;
 ; Na podstawie projektow (licencja BSD 2-Clause, tekst w dane/LICENCJA-teletext-c128.txt):
 ; - teletext-c128, The8BitTheory (Martin Goodwell), 2025: czcionka 16x9, ustawienia VDC, uklad danych
@@ -9,8 +10,14 @@
 ; Obsluga Ultimate II+ napisana wg dokumentacji i zrodel 1541ultimate (Gideon Zweijtzer)
 ; i ultimateii-dos-lib (Scott Hutter, Francesco Sblendorio):
 ;   https://github.com/GideonZ/1541ultimate, https://github.com/xlar54/ultimateii-dos-lib
+; Obsluga TeensyROM napisana wg dokumentacji i zrodel TeensyROM (Travis Smith, licencja MIT):
+;   https://github.com/SensoriumEmbedded/TeensyROM
 
         .cpu "6502"
+
+        .weak
+TEENSY  = 0
+        .endweak
 
 ; --- pamiec -------------------------------------------------------------
 PAKIET  = $4000                 ; 6656 bajtow ze strona.php
@@ -60,6 +67,11 @@ U_IDENT = $df1d                 ; znak rozpoznawczy (odczyt)
 U_DANE  = $df1e
 U_STATUS = $df1f
 U_ZNAK  = $c9
+T_DANE  = $de00                 ; TeensyROM jako modem Turbo232: odczyt i zapis bajtu
+T_STAN  = $de01                 ; 6 = brak polaczenia, 4 = mozna wysylac, 3 = jest bajt
+T_POLEC = $de02
+T_STER  = $de03
+T_TURBO = $de07                 ; 0 = 230400 bit/s
 
         .enc "pl"
         .cdef " ~", 32
@@ -183,7 +195,9 @@ klawisze
         .byte $85, $86, $87, $88 ; F1 F3 F5 F7
         .byte $89, $8a, $8b, $8c ; F2 F4 F6 F8
         .byte $48, $41, $58, $14 ; H, A, X, DEL
+        .if TEENSY == 0
         .byte $55               ; U
+        .endif
         .byte 0
 akcje   .word podplus, podplus, podminus, podminus
         .word nastepna, poprzednia
@@ -192,7 +206,9 @@ akcje   .word podplus, podplus, podminus, podminus
         .word przyc1, przyc2, przyc3, przyc4
         .word kanal1, kanal2, kanal3, kanal4
         .word pomoc, adres_edycja, wyjscie, pokaz_stan
+        .if TEENSY == 0
         .word zmien_modul
+        .endif
 fkody   .byte $85, $89, $86, $8a, $87, $8b, $88, $8c
 
 ; --- akcje --------------------------------------------------------------
@@ -950,6 +966,7 @@ dopisz  sta url,x
         inx
         rts
 
+        .if TEENSY == 0
 ; Wysyla zapyt, odbiera do PAKIET (nadmiar pomija). C=0: ok, rozm = liczba bajtow.
 ; C=1: A = 0 brak WiC64, 1 przekroczony czas, 2 blad sieci
 wic64   sei
@@ -1122,6 +1139,8 @@ zmien_modul
         jsr vicmodul
         jmp pobierz
 
+        .endif
+
 ; nazwa modulu na ekranie 40-kolumnowym
 vicmodul
         ldx #0
@@ -1139,6 +1158,7 @@ vicmodul
         bne -
         rts
 
+        .if TEENSY == 0
 ; --- Ultimate II+ (Command Interface) -------------------------------------------
 ; Pobiera url do PAKIET. C=1: A = 1 minal czas, 2 blad sieci, 3 brak karty, 4 nie http
 ultimate
@@ -1489,6 +1509,379 @@ u_http  .text "http://"
 uteksty .text "GET ", 0
         .text " HTTP/1.0", 13, 10, "Host: ", 0
         .text 13, 10, "Connection: close", 13, 10, 13, 10, 0
+
+        .else
+; --- TeensyROM (modem Turbo232 z poleceniami AT) --------------------------------
+; Pobiera url do PAKIET. C=0: rozm = liczba bajtow; C=1: A = numer komunikatu (bledyl)
+siec    lda #0                  ; karte obslugujemy przy 1 MHz
+        sta $d030
+        jsr tpobierz
+        php
+        pha
+        bcc +
+        lda #0                  ; po bledzie modem ustawiamy od nowa
+        sta tgotowy
++       jsr szybko
+        pla
+        plp
+        rts
+
+tpobierz
+        ldx #$1e                ; rejestr sterujacy musi pamietac obie wartosci
+        stx T_STER
+        cpx T_STER
+        bne tbrak
+        ldx #$10                ; 8 bitow, predkosc z T_TURBO
+        stx T_STER
+        cpx T_STER
+        bne tbrak
+        lda #0
+        sta T_TURBO
+        lda T_TURBO
+        cmp #4
+        beq +
+tbrak   lda #0
+        sec
+        rts
++       lda #$0b                ; odbior bez przerwan NMI, RTS i DTR wlaczone
+        sta T_POLEC
+        ldx zapyt+2
+        lda #0
+        sta url,x
+        jsr trozbierz
+        bcc +
+        lda #4                  ; tylko http://
+        rts
++       bit T_STAN
+        bvs +
+        jsr trozlacz            ; zostalo stare polaczenie
++       lda #2
+        jsr toproznij
+        lda tgotowy
+        bne +
+        lda #30
+        jsr toproznij
+        ldx #ta_echo-tteksty
+        jsr tpolecenie
+        bcs tkon
+        inc tgotowy
++       ldx #ta_dzwon-tteksty
+        jsr twyslij
+        bcs tczas
+        jsr tnazwa
+        bcs tczas
+        ldx #ta_cr-tteksty
+        lda tport
+        bne +
+        ldx #ta_port80-tteksty  ; bez portu karta wybralaby 6400
++       jsr tpolecenie
+        bcs tkon
+        jsr tzegar              ; polaczenie potwierdza jeszcze bit 6
+-       bit T_STAN
+        bvc +
+        jsr tminelo
+        cmp #1
+        bcc -
+        bcs tczas
++       ldx #ta_get-tteksty
+        jsr twyslij
+        bcs tczas
+        ldy tsciezka
+-       lda url,y
+        beq +
+        jsr tnadaj
+        bcs tczas
+        iny
+        bne -
++       ldx #ta_host-tteksty
+        jsr twyslij
+        bcs tczas
+        jsr tnazwa
+        bcs tczas
+        ldx #ta_koniec-tteksty
+        jsr twyslij
+        bcs tczas
+        jmp todbierz
+tczas   lda #1
+        sec
+tkon    rts
+
+; wysyla polecenie od X i czeka na wiersz konczacy odpowiedz: OK albo CONNECT.
+; C=1: A = 1 cisza, 2 inny wynik
+tpolecenie
+        jsr twyslij
+        bcs tczas
+tpwiersz
+        ldy #0
+-       jsr twez
+        bcs tczas
+        cmp #13
+        beq +
+        cmp #32
+        bcc -
+        cpy #3
+        bcs -
+        sta tlinia,y
+        iny
+        bne -
++       cpy #2                  ; o wyniku decyduja dwa pierwsze znaki
+        bcc tpwiersz
+        ldx #0
+-       lda tkody,x
+        beq tpwiersz            ; zwykly komunikat, czytamy dalej
+        cmp tlinia
+        bne +
+        lda tkody+1,x
+        cmp tlinia+1
+        bne +
+        cpx #4                  ; C=1 dla kodow bledu
+        lda #2
+        rts
++       inx
+        inx
+        bne -
+tkody   .text "OKCONOERBU", 0   ; OK, CONNECT, NO ..., ERROR, BUSY
+
+tnazwa  ldy #0                  ; serwer albo serwer:port
+-       lda uhost,y
+        beq +
+        jsr tnadaj
+        bcs ++
+        iny
+        bne -
++       clc
++       rts
+
+twyslij lda tteksty,x           ; tekst od X do zera
+        beq +
+        jsr tnadaj
+        bcs ++
+        inx
+        bne twyslij
++       clc
++       rts
+
+; wysyla A; C=1: karta nie przyjmuje danych. Zachowuje X i Y
+tnadaj  pha
+        lda T_STAN
+        and #$10
+        bne tnmoz
+        stx tx
+        jsr tzegar
+-       lda T_STAN
+        and #$10
+        bne +
+        jsr tminelo
+        cmp #1
+        bcc -
+        ldx tx
+        pla
+        rts
++       ldx tx
+tnmoz   pla
+        sta T_DANE
+        clc
+        rts
+
+; C=0: A = bajt; C=1: ok. 25 s ciszy (karta moze dopiero czekac na DHCP)
+twez    lda T_STAN
+        and #8
+        bne +
+        jsr tzegar
+-       lda T_STAN
+        and #8
+        bne +
+        jsr tminelo
+        cmp #6
+        bcc -
+        rts
++       lda T_DANE
+        clc
+        rts
+
+; pomija wszystko, az przez A/60 s nic nie przyjdzie
+toproznij
+        sta tcisza
+todp    jsr tzegar
+-       lda T_STAN
+        and #8
+        beq +
+        lda T_DANE
+        jmp todp
++       jsr tminelo
+        cmp #0
+        bne +
+        cpx tcisza
+        bcc -
++       rts
+
+; +++ z sekunda ciszy przed i po
+trozlacz
+        lda #75
+        jsr toproznij
+        ldx #ta_plusy-tteksty
+        jsr twyslij
+        lda #90
+        jmp toproznij
+
+; odbiera odpowiedz HTTP: do pelnej strony, rozlaczenia albo ok. 13 s ciszy
+todbierz
+        lda #0
+        sta unagl
+        sta cel
+        lda #>PAKIET
+        sta cel+1
+tonag   jsr tbajt               ; naglowki koncza dwa konce wiersza z rzedu
+        bcs tokon
+        cmp #13
+        beq tonag
+        cmp #10
+        beq +
+        lda #0
+        sta unagl
+        beq tonag
++       inc unagl
+        lda unagl
+        cmp #2
+        bne tonag
+        ldy #0
+totresc lda T_STAN              ; najczestszy przypadek bez skoku do procedury
+        and #8
+        beq +
+        lda T_DANE
+        jmp ++
++       jsr tbajt
+        bcs tokon
++       sta (cel),y
+        inc cel
+        bne totresc
+        inc cel+1
+        lda cel+1
+        cmp #>(PAKIET+ROZMIAR)
+        bne totresc
+        sty unagl
+        jsr tzegar              ; serwer konczy polaczenie: karta dopisuje "NO CARRIER"
+-       lda T_STAN
+        and #8
+        beq +
+        lda T_DANE
+        ldx unagl
+        bne todalej
+        cmp #'N'                ; inny znak: po drodze zginal bajt i strona jest przesunieta
+        bne tozla
+        inc unagl
+todalej cmp #13
+        beq topelna
++       jsr tminelo
+        cmp #0
+        bne topelna
+        cpx #60
+        bcc -
+topelna lda #2                  ; C=1 i kod inny niz 1: koniec danych
+        sec
+tokon   cmp #1
+        beq +
+        lda cel
+        sta rozm
+        lda cel+1
+        sec
+        sbc #>PAKIET
+        sta rozm+1
+        clc
++       rts
+
+tozla   lda #2
+        sec
+        rts
+
+; C=0: A = bajt; C=1: A = 1 cisza, 2 serwer rozlaczyl. Zmienia X
+tbajt   lda T_STAN
+        and #8
+        bne tbaj
+        jsr tzegar
+-       lda T_STAN
+        and #8
+        bne tbaj
+        bit T_STAN
+        bvs +
+        jsr tminelo
+        cmp #3
+        bcc -
+        lda #1
+        rts
++       lda #2
+        sec
+        rts
+tbaj    lda T_DANE
+        clc
+        rts
+
+tzegar  sei                     ; zegar KERNAL-a, 1/60 s
+        lda $a2
+        sta ut0
+        lda $a1
+        sta ut0+1
+        cli
+        rts
+tminelo sei                     ; X = mlodszy, A = starszy bajt uplynietego czasu
+        lda $a2
+        sec
+        sbc ut0
+        tax
+        lda $a1
+        sbc ut0+1
+        cli
+        rts
+
+; rozklada url na uhost (razem z portem) i tsciezka; C=1: to nie jest http://
+trozbierz
+        ldx #6
+-       lda url,x
+        cmp u_http,x
+        bne trzle
+        dex
+        bpl -
+        ldx #7
+        ldy #0
+        sty tport
+-       lda url,x
+        beq trzle
+        cmp #'/'
+        beq trkon
+        cmp #':'
+        bne +
+        inc tport
++       sta uhost,y
+        inx
+        iny
+        bne -
+trzle   sec
+        rts
+trkon   lda #0
+        sta uhost,y
+        stx tsciezka
+        cpy #0
+        beq trzle
+        clc
+        rts
+
+u_http  .text "http://"
+tteksty
+ta_echo .text "ate0"
+ta_cr   .text 13, 0
+ta_dzwon .text "atdt", 0
+ta_port80 .text ":80", 13, 0
+ta_plusy .text "+++", 0
+ta_get  .text "GET ", 0
+ta_host .text " HTTP/1.0", 13, 10, "Host: ", 0
+ta_koniec .text 13, 10, "Connection: close", 13, 10, 13, 10, 0
+tgotowy .byte 0                 ; 1 = modem ustawiony
+tport   .byte 0                 ; 1 = adres zawiera port
+tsciezka .byte 0
+tcisza  .byte 0
+tx      .byte 0
+tlinia  .byte 0, 0, 0
+        .endif
 
 ; --- adres konwertera na dyskietce ----------------------------------------
 wczytaj_adres
@@ -1862,15 +2255,24 @@ nazwy   .text "TVP1  TVP2  PolsatSport "
 setka   .text "100"
 t_pusty .byte 0
 t_pobieram .text "Pobieram...", 0
+        .if TEENSY == 1
+t_brakwic .text "Brak modemu karty", 0
+        .else
 t_brakwic .text "Brak WiC64", 0
+        .endif
 t_brakult .text "Brak Ultimate", 0
 t_tylkohttp .text "Tylko http://", 0
 t_czas  .text "Brak odpowiedzi", 0
 t_siec  .text "Błąd połączenia", 0
 t_zly   .text "Zły adres serwera", 0
 t_zapis .text "Zapisano", 0
+        .if TEENSY == 1
+t_niezap .text "Bez zapisu", 0    ; adres dziala do wylaczenia komputera
+t_moduly .text "TeensyROM   "
+        .else
 t_niezap .text "Błąd zapisu", 0
 t_moduly .text "WiC64       Ultimate II+"
+        .endif
 sciezka .text "/strona.php?k=", 0
 
 e_pomoc .byte 0, 12, ZOLTY
@@ -1923,10 +2325,12 @@ e_pomoc .byte 0, 12, ZOLTY
         .text "X", 0
         .byte 15, 13, BIALY
         .text "koniec (reset C128)", 0
+        .if TEENSY == 0
         .byte 16, 1, CYJAN
         .text "U", 0
         .byte 16, 13, BIALY
         .text "WiC64 / Ultimate II+", 0
+        .endif
         .byte 18, 1, SZARY
         .text "Konwerter:", 0
         .byte 20, 1, SZARY
@@ -1948,7 +2352,11 @@ e_adres .byte 0, 12, ZOLTY
         .byte 12, 1, CYJAN
         .text "RETURN", 0
         .byte 12, 9, BIALY
+        .if TEENSY == 1
+        .text "użyj (zapis, gdy jest stacja)", 0
+        .else
         .text "zapisz na dyskietce i użyj", 0
+        .endif
         .byte 13, 1, CYJAN
         .text "DEL", 0
         .byte 13, 9, BIALY
@@ -2040,10 +2448,12 @@ e_vic   .byte 0, 12, 7
         .text "X", 0
         .byte 17, 13, 1
         .text "koniec (reset C128)", 0
+        .if TEENSY == 0
         .byte 18, 1, 3
         .text "U", 0
         .byte 18, 13, 1
         .text "WiC64 / Ultimate II+", 0
+        .endif
         .byte 20, 1, 15
         .text "Konwerter:", 0
         .byte 22, 1, 15
@@ -2051,7 +2461,11 @@ e_vic   .byte 0, 12, 7
         .byte 24, 1, 15
         .text "Na podstawie teletext-c128", 0
         .byte $ff
+        .if TEENSY == 1
+v_moduly .text "TeensyROM   "
+        .else
 v_moduly .text "WiC64       Ultimate II+"
+        .endif
         .enc "pl"
 
 ; --- zmienne ----------------------------------------------------------------

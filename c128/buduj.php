@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Buduje c128/build/telegazeta.d64
+// Buduje c128/build/telegazeta.d64 (WiC64, Ultimate II+) i c128/build/telegazeta-teensy.prg (TeensyROM)
 // Użycie: php c128/buduj.php [adres konwertera]
 // Narzędzia można wskazać zmiennymi środowiskowymi TASS i C1541.
 if (PHP_SAPI !== 'cli') {
@@ -41,5 +41,7 @@ function uruchom(array $polecenie): void
 }
 
 uruchom([$tass, '-a', '-q', '-Wall', '--cbm-prg', '-l', 'build/telegazeta.lbl', '-o', 'build/telegazeta.prg', 'telegazeta.asm']);
+uruchom([$tass, '-a', '-q', '-Wall', '--cbm-prg', '-D', 'TEENSY=1', '-l', 'build/telegazeta-teensy.lbl', '-o', 'build/telegazeta-teensy.prg', 'telegazeta.asm']);
 uruchom([$c1541, '-format', 'telegazeta,pl', 'd64', 'build/telegazeta.d64', '-write', 'build/telegazeta.prg', 'telegazeta', '-write', 'build/adres.prg', 'adres']);
 echo 'Gotowe: ', realpath('build/telegazeta.d64'), ' (', filesize('build/telegazeta.prg'), " bajtów, adres $adres)\n";
+echo 'Gotowe: ', realpath('build/telegazeta-teensy.prg'), ' (', filesize('build/telegazeta-teensy.prg'), " bajtów)\n";
