@@ -1564,8 +1564,13 @@ tbrak   lda #0
         ldx #ta_echo-tteksty
         jsr tpolecenie
         bcs tkon
+        ldx #ta_siec-tteksty    ; siec musi dzialac przed tzwolnij
+        jsr tpolecenie
+        bcs tkon
         inc tgotowy
-+       ldx #ta_dzwon-tteksty
++       jsr tzwolnij
+        bcs tczas
+        ldx #ta_dzwon-tteksty
         jsr twyslij
         bcs tczas
         jsr tnazwa
@@ -1714,6 +1719,38 @@ todp    jsr tzegar
         cpx tcisza
         bcc -
 +       rts
+
+; Firmware (0.9.1) nie zwalnia gniazda, gdy polaczenie zamknal serwer, a gniazd jest 8: po kilkunastu
+; stronach ATDT odpowiadaloby juz tylko NO ANSWER. Zwalnia je wyjscie z trybu przegladarki karty.
+; C=1: karta nie przyjmuje danych
+tzwolnij
+        ldx #ta_przegl-tteksty
+        jsr twyslij
+        bcs tzwk
+        lda #4                  ; lista polecen przegladarki
+        jsr toproznij
+        ldx #ta_wyjdz-tteksty
+        jsr twyslij
+        bcs tzwk
+        ldy #3                  ; echo i komunikat koncza sie trzecim RETURN
+        jsr tzegar
+-       lda T_STAN
+        and #8
+        beq +
+        lda T_DANE
+        cmp #13
+        bne -
+        dey
+        bne -
+        clc
+        rts
++       jsr tminelo
+        cmp #0
+        bne +
+        cpx #60
+        bcc -
++       clc
+tzwk    rts
 
 ; +++ z sekunda ciszy przed i po
 trozlacz
@@ -1869,6 +1906,9 @@ u_http  .text "http://"
 tteksty
 ta_echo .text "ate0"
 ta_cr   .text 13, 0
+ta_siec .text "atc", 13, 0
+ta_przegl .text "atbrowse", 13, 0
+ta_wyjdz .text "x", 13, 0
 ta_dzwon .text "atdt", 0
 ta_port80 .text ":80", 13, 0
 ta_plusy .text "+++", 0
