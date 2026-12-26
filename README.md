@@ -4,7 +4,7 @@
 > niemieckiego ARD-Text na C128, której autorem jest The8BitTheory (Martin Goodwell). Szczegóły: [Pochodzenie](#pochodzenie).
 
 Pobiera polską telegazetę (TVP1, TVP2, TVP Sport, Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
-w Commodore 128 z WiC64. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
+w Commodore 128 z WiC64 albo Ultimate II+. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
 
 - `index.php` – podgląd w przeglądarce: obraz złożony z pakietu obok oryginału
 - `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport; `s`: 100–899; `p`: podstrona)
@@ -14,7 +14,8 @@ C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<
 
 ## Program na C128
 
-Potrzebne: C128 z 64 KB pamięci VDC, monitor 80-kolumnowy (RGBI) i WiC64 z nowym firmware (2.x).
+Potrzebne: C128 z 64 KB pamięci VDC, monitor 80-kolumnowy (RGBI) oraz WiC64 z nowym firmware (2.x)
+albo Ultimate II+ podłączone do sieci.
 Gotowa dyskietka: `telegazeta.d64`. W trybie 128 wpisz `RUN"TELEGAZETA"` i przełącz monitor na 80 kolumn.
 Dyskietka ma wpisany adres z sieci autora, więc uruchom własny konwerter i podaj jego adres klawiszem A.
 Na drugim monitorze (40 kolumn, VIC) widać listę klawiszy i adres konwertera. Na czas pobierania i rysowania strony
@@ -32,12 +33,30 @@ ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 | F1, F3, F5, F7 | kolorowe przyciski z dolnego wiersza strony, od lewej |
 | H | pomoc |
 | A | adres konwertera (zapisywany na dyskietce w pliku `ADRES`) |
+| U | WiC64 / Ultimate II+ |
 | X | koniec (reset C128) |
 
-Komunikaty: „Brak WiC64” – moduł nie odpowiada; „Błąd połączenia” – WiC64 nie dostał strony (wyłączony Apache,
+### Ultimate II+
+
+1. W ustawieniach karty włącz **Command Interface** i zapisz ustawienia.
+2. Dyskietkę włóż opcją **Mount Disk**. **Run Disk** przełącza C128 w tryb 64.
+3. W trybie 128 wpisz `RUN"TELEGAZETA"`.
+
+Na starcie program szuka WiC64, a gdy go nie znajdzie, sam wybiera Ultimate. Wybór klawiszem U działa do wyjścia
+z programu. Przez Ultimate adres konwertera musi zaczynać się od `http://`.
+
+Gdy coś nie działa, `php c128/buduj-test-ultimate.php http://<IP>/telegazeta-c128` tworzy dyskietkę
+`c128/build/test-ultimate.d64`. Program `TEST` sprawdza po kolei kartę, sieć i pobranie strony.
+
+### Komunikaty
+
+„Brak WiC64” – moduł nie odpowiada; „Brak Ultimate” – nie ma karty albo Command Interface jest wyłączony;
+„Tylko http://” – adres nie nadaje się dla Ultimate; „Błąd połączenia” – moduł nie dostał strony (wyłączony Apache,
 zły adres, zapora Windows); „Brak odpowiedzi” – minął czas; „Zły adres serwera” – odpowiedziało coś innego niż `strona.php`.
 
-Budowanie: `php c128/buduj.php http://<IP>/telegazeta-c128`. Używa 64tass i c1541 (z VICE); ścieżki można podać
+### Budowanie
+
+`php c128/buduj.php http://<IP>/telegazeta-c128`. Używa 64tass i c1541 (z VICE); ścieżki można podać
 w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietkę od nowa.
 
 ## Pakiet (zawsze 6656 bajtów, HTTP 200)
@@ -48,7 +67,7 @@ w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietkę
 | 960 | 2 | `TG` |
 | 962 | 1 | wersja formatu (1) |
 | 963 | 1 | status: 0 = strona, 1 = brak strony, 2 = błąd pobierania (przy 1 i 2 pakiet zawiera planszę z komunikatem) |
-| 964 | 1 | kanał (`1`–`3`) |
+| 964 | 1 | kanał (`1`–`4`) |
 | 965 | 3 | numer strony |
 | 968 | 3 | poprzednia strona (spacje = brak) |
 | 971 | 3 | następna strona (spacje = brak) |
@@ -78,7 +97,11 @@ Stamtąd pochodzą:
 **[wic64-library](https://github.com/WiC64-Team/wic64-library)** – Henning Liebenau, 2023.
 Na jej podstawie napisana jest obsługa protokołu WiC64 w `c128/telegazeta.asm`.
 
-Oba projekty są na licencji BSD 2-Clause. Jej pełny tekst jest w `dane/LICENCJA-teletext-c128.txt`; dołącz go również
+Obsługa Ultimate II+ jest napisana według dokumentacji i źródeł projektów
+[1541ultimate](https://github.com/GideonZ/1541ultimate) (Gideon Zweijtzer)
+i [ultimateii-dos-lib](https://github.com/xlar54/ultimateii-dos-lib) (Scott Hutter, Francesco Sblendorio).
+
+Projekty teletext-c128 i wic64-library są na licencji BSD 2-Clause. Jej pełny tekst jest w `dane/LICENCJA-teletext-c128.txt`; dołącz go również
 wtedy, gdy udostępniasz samą dyskietkę D64.
 
 Konwerter PHP i program na C128 (64tass) zostały napisane od nowa dla polskiej telegazety, z pomocą Claude Code.
