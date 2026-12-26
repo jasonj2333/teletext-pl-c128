@@ -80,6 +80,23 @@ sprawdz('parametry poprawne', Telegazeta::parametry(['k' => '3', 's' => '250', '
 sprawdz('kanał TVP Sport', Telegazeta::parametry(['k' => '4', 's' => '265', 'p' => '2']), ['4', 265, 2]);
 sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '5'])[0], '1');
 sprawdz('parametry błędne', Telegazeta::parametry(['k' => '../x', 's' => '999', 'p' => ['1']]), ['1', 100, 1]);
+// Awaria nadawcy: zapytania idą do nieczynnego pośrednika, więc żadne nie wyjdzie do sieci.
+putenv('http_proxy=http://127.0.0.1:9');
+putenv('no_proxy=');
+putenv('NO_PROXY=');
+$tmp = sys_get_temp_dir() . '/telegazeta-test-' . getmypid();
+mkdir($tmp);
+file_put_contents("$tmp/3-100-01.dat", serialize(['status' => 0, 'png' => 'kopia', 'htm' => '']));
+$zrodlo = new Zrodlo($tmp);
+foreach ([['świeża kopia', 10, 0], ['awaria: kopia sprzed 50 minut', 3000, 0], ['awaria: kopia sprzed 70 minut', 4200, 2]] as [$opis, $wiek, $status]) {
+    touch("$tmp/3-100-01.dat", time() - $wiek);
+    clearstatcache();
+    sprawdz($opis, $zrodlo->pobierz('3', 100, 1)['status'], $status);
+}
+sprawdz('awaria bez kopii', $zrodlo->pobierz('3', 101, 1)['status'], 2);
+array_map('unlink', glob("$tmp/*"));
+rmdir($tmp);
+
 sprawdz('nawigacja Polsatu', Zrodlo::nawigacja('<a href="../200/200_0001.htm">next</a>', 199, 1)['nastepna'], 200);
 
 echo $bledy ? "\nBłędów: $bledy\n" : "\nWszystkie testy przeszły.\n";

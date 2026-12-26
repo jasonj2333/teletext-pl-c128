@@ -14,6 +14,9 @@ final class Zrodlo
         '4' => ['nazwa' => 'TVP Sport', 'url' => 'https://telegazeta.pl/sync/ncexp/SPO/'],
     ];
 
+    /** Najstarsza kopia strony (w sekundach), jaką wolno pokazać, gdy nadawca nie odpowiada. */
+    public const MAKS_WIEK = 3600;
+
     public function __construct(private string $cache, private int $ttl = 60)
     {
     }
@@ -25,7 +28,8 @@ final class Zrodlo
     {
         $plik = sprintf('%s/%s-%03d-%02d.dat', $this->cache, $kanal, $strona, $podstrona);
         $stare = is_file($plik) ? @unserialize((string) file_get_contents($plik), ['allowed_classes' => false]) : false;
-        if (is_array($stare) && filemtime($plik) > time() - $this->ttl) {
+        $wiek = is_array($stare) ? time() - (int) filemtime($plik) : PHP_INT_MAX;
+        if ($wiek < $this->ttl) {
             return $stare;
         }
 
@@ -37,8 +41,8 @@ final class Zrodlo
         } elseif (in_array($png['kod'], [403, 404], true)) {
             $wynik = ['status' => 1, 'png' => '', 'htm' => ''];
         } else {
-            // Awaria sieci: lepsza nieco starsza strona niż żadna. Błędu nie zapisujemy.
-            return is_array($stare) ? $stare : ['status' => 2, 'png' => '', 'htm' => ''];
+            // Awaria sieci: lepsza nieco starsza strona niż żadna, ale nie starsza niż godzina. Błędu nie zapisujemy.
+            return $wiek <= self::MAKS_WIEK ? $stare : ['status' => 2, 'png' => '', 'htm' => ''];
         }
 
         file_put_contents($plik, serialize($wynik), LOCK_EX);
