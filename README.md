@@ -19,9 +19,10 @@ Ultimate II+ albo TeensyROM podłączone do sieci.
 
 - `telegazeta.d64` – dyskietka dla WiC64 i Ultimate II+
 - `telegazeta-teensy.prg` – osobny plik dla [TeensyROM](#teensyrom)
+- `telegazeta-wszystkie.d64` – oba programy na jednej dyskietce, ze wspólnym adresem: `TELEGAZETA` i `TELEGAZETA-TR` (TeensyROM)
 
 Po włożeniu dyskietki w trybie 128 wpisz `RUN"TELEGAZETA"` i przełącz monitor na 80 kolumn.
-Oba pliki mają wpisany adres z sieci autora, więc uruchom własny konwerter i podaj jego adres klawiszem A.
+Wszystkie pliki mają wpisany adres z sieci autora, więc uruchom własny konwerter i podaj jego adres klawiszem A.
 Na drugim monitorze (40 kolumn, VIC) widać listę klawiszy i adres konwertera. Na czas pobierania i rysowania strony
 ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 
@@ -74,9 +75,9 @@ zły adres, zapora Windows); „Brak odpowiedzi” – minął czas; „Zły adr
 
 ### Budowanie
 
-`php c128/buduj.php http://<IP>/telegazeta-c128`. Tworzy w `c128/build` dyskietkę `telegazeta.d64`
-i plik `telegazeta-teensy.prg`. Używa 64tass i c1541 (z VICE); ścieżki można podać
-w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietkę od nowa.
+`php c128/buduj.php http://<IP>/telegazeta-c128`. Tworzy w `c128/build` dyskietki `telegazeta.d64`
+i `telegazeta-wszystkie.d64` oraz plik `telegazeta-teensy.prg`. Używa 64tass i c1541 (z VICE); ścieżki można podać
+w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki od nowa.
 
 ## Pakiet (zawsze 6656 bajtów, HTTP 200)
 
