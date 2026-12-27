@@ -60,11 +60,36 @@ Sprawdzone na TeensyROM (bez plusa) z firmware 0.9.1. Starsze firmware uruchamia
 1. W ustawieniach karty ustaw Special IO na **Swift-Turbo/Modem**.
 2. Wgraj `telegazeta-teensy.prg` na kartę SD albo pendrive i uruchom z menu karty. C128 sam przejdzie w tryb 128.
 
+Można też uruchomić program z dyskietki `telegazeta-wszystkie.d64`: po ustawieniu Special IO wybierz w menu karty
+**Utilities → Exit to C128 BASIC** i wpisz `RUN"TELEGAZETA-TR"`. Nie wychodź klawiszem F2, bo wyłącza on kartę.
+
 Adres konwertera musi zaczynać się od `http://`. Zmieniony klawiszem A zapisuje się na dyskietce, a bez stacji dysków
 (komunikat „Bez zapisu”) działa do wyjścia z programu. Na stałe można go wpisać przy [budowaniu](#budowanie).
 
 Gdy coś nie działa, `php c128/buduj-test-teensy.php http://<IP>/telegazeta-c128` tworzy `c128/build/test-teensy.prg`,
 który sprawdza po kolei modem karty, sieć i pobranie strony.
+
+### Nagranie na prawdziwą dyskietkę
+
+Z Ultimate II+ wystarczy BASIC C128: wirtualna stacja karty jest źródłem, a prawdziwa celem.
+
+1. W ustawieniach Ultimate zmień numer wirtualnej stacji (Drive A) na 9. Prawdziwa stacja zostaje jako 8.
+2. Zamontuj `telegazeta-wszystkie.d64` (Mount Disk, nie Run Disk) i włóż dyskietkę do prawdziwej stacji.
+3. W trybie 128 wpisuj po jednym wierszu. `HEADER` formatuje dyskietkę i **kasuje z niej wszystko**; pytanie potwierdź
+   klawiszem Y. Na sformatowanej dyskietce z wolnym miejscem można go pominąć.
+
+```
+HEADER"TELEGAZETA",I01,U8
+DLOAD"TELEGAZETA",U9
+DSAVE"TELEGAZETA",U8
+DLOAD"TELEGAZETA-TR",U9
+DSAVE"TELEGAZETA-TR",U8
+BLOAD"ADRES",B0,U9
+BSAVE"ADRES",B0,U8,P16384 TO P16464
+CATALOG U8
+```
+
+Pliku `ADRES` nie trzeba kopiować: program utworzy go po zmianie adresu klawiszem A.
 
 ### Komunikaty
 
