@@ -3,11 +3,12 @@
 > Projekt powstał na podstawie [teletext-c128](https://github.com/The8BitTheory/teletext-c128), przeglądarki
 > niemieckiego ARD-Text na C128, której autorem jest The8BitTheory (Martin Goodwell). Szczegóły: [Pochodzenie](#pochodzenie).
 
-Pobiera polską telegazetę (TVP1, TVP2, TVP Sport, Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
+Pobiera polską telegazetę (TVP1, TVP2, TVP3, TVP Sport, Kultura, Historia, Polonia i Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
 w Commodore 128 z WiC64, Ultimate II+ albo TeensyROM. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
 
 - `index.php` – podgląd w przeglądarce: obraz złożony z pakietu obok oryginału
-- `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport; `s`: 100–899; `p`: podstrona)
+- `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport,
+  5 = TVP3, 6 = TVP Kultura, 7 = TVP Historia, 8 = TVP Polonia; `s`: 100–899; `p`: podstrona)
 - `php testy/test.php` – testy (bez internetu)
 
 C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<IP>/telegazeta-c128/strona.php?...`
@@ -33,8 +34,9 @@ ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 | + − albo kursor w dół, w górę | podstrony |
 | HOME | strona 100 |
 | R, RETURN | pobierz ponownie |
-| K | następny kanał |
+| K, Shift+K | następny, poprzedni kanał |
 | F2, F4, F6, F8 | TVP1, TVP2, Polsat, TVP Sport |
+| Shift+5, 6, 7, 8 | TVP3, TVP Kultura, TVP Historia, TVP Polonia (Shift+1–4 to kanały z F2–F8) |
 | F1, F3, F5, F7 | kolorowe przyciski z dolnego wiersza strony, od lewej |
 | H | pomoc |
 | A | adres konwertera (zapisywany na dyskietce w pliku `ADRES`) |
@@ -112,7 +114,7 @@ w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki 
 | 960 | 2 | `TG` |
 | 962 | 1 | wersja formatu (1) |
 | 963 | 1 | status: 0 = strona, 1 = brak strony, 2 = błąd pobierania (przy 1 i 2 pakiet zawiera planszę z komunikatem) |
-| 964 | 1 | kanał (`1`–`4`) |
+| 964 | 1 | kanał (`1`–`8`) |
 | 965 | 3 | numer strony |
 | 968 | 3 | poprzednia strona (spacje = brak) |
 | 971 | 3 | następna strona (spacje = brak) |

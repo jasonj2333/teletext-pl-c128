@@ -160,6 +160,16 @@ petla   jsr wolno               ; na czas czekania widac ekran 40-kolumnowy
         bcs +
         jsr cyfra
         jmp petla
++       cmp #$21                ; Shift + 1-8: kanal
+        bcc +
+        cmp #$29
+        bcs +
+        ora #$10
+        tax
+        lda #0
+        sta wpis
+        jsr ustkanal
+        jmp petla
 +       ldx #0
 -       ldy klawisze,x
         beq petla
@@ -191,7 +201,7 @@ klawisze
         .byte $2d, $91          ; - oraz kursor w gore
         .byte $1d, $9d          ; kursor w prawo, w lewo
         .byte $13, $52, $0d     ; HOME, R, RETURN
-        .byte $4b               ; K
+        .byte $4b, $cb          ; K, Shift K
         .byte $85, $86, $87, $88 ; F1 F3 F5 F7
         .byte $89, $8a, $8b, $8c ; F2 F4 F6 F8
         .byte $48, $41, $58, $14 ; H, A, X, DEL
@@ -202,7 +212,7 @@ klawisze
 akcje   .word podplus, podplus, podminus, podminus
         .word nastepna, poprzednia
         .word strona100, pobierz, pobierz
-        .word nastkanal
+        .word nastkanal, poprzkanal
         .word przyc1, przyc2, przyc3, przyc4
         .word kanal1, kanal2, kanal3, kanal4
         .word pomoc, adres_edycja, wyjscie, pokaz_stan
@@ -340,7 +350,7 @@ zn_brak sec
 nastkanal
         ldx kanal
         inx
-        cpx #'5'
+        cpx #'9'
         bcc ustkanal
 kanal1  ldx #'1'
         .byte $2c
@@ -352,6 +362,14 @@ kanal4  ldx #'4'
 ustkanal
         stx kanal
         jmp strona100
+
+poprzkanal
+        ldx kanal
+        dex
+        cpx #'1'
+        bcs ustkanal
+        ldx #'8'
+        bne ustkanal
 
 wyjscie lda #0                  ; reset przywraca zwykly ekran i zestaw znakow
         sta $d030
@@ -457,13 +475,11 @@ stan    ldx #39
         sta paseka,x
         dex
         bpl -
-        lda kanal               ; nazwa kanalu, 6 znakow
+        lda kanal               ; nazwa kanalu, 8 znakow
         sec
         sbc #'1'
-        sta tmp
         asl a
-        clc
-        adc tmp
+        asl a
         asl a
         tay
         ldx #0
@@ -471,7 +487,7 @@ stan    ldx #39
         sta pasek,x
         iny
         inx
-        cpx #6
+        cpx #8
         bne -
         ldx #0                  ; numer strony albo wpisywane cyfry
 -       lda wpis
@@ -480,16 +496,16 @@ stan    ldx #39
         lda #'-'
         bcs +
         lda nowa,x
-+       sta pasek+7,x
++       sta pasek+9,x
         lda #ZOLTY
-        sta paseka+7,x
+        sta paseka+9,x
         bne stdal
 stnum   lda strona,x
-        sta pasek+7,x
+        sta pasek+9,x
 stdal   inx
         cpx #3
         bne -
-        ldy #11                 ; podstrona/liczba podstron
+        ldy #13                 ; podstrona/liczba podstron
         lda podstr
         jsr liczba
         lda #'/'
@@ -499,9 +515,9 @@ stdal   inx
         jsr liczba
         ldx #16
 -       lda tekkom,x
-        sta pasek+17,x
+        sta pasek+18,x
         lda kolkom
-        sta paseka+17,x
+        sta paseka+18,x
         dex
         bpl -
         ldx #4
@@ -2291,7 +2307,7 @@ nazly   sec
         rts
 
 ; --- teksty -----------------------------------------------------------------
-nazwy   .text "TVP1  TVP2  PolsatSport "
+nazwy   .text "TVP1    TVP2    Polsat  Sport   TVP3    Kultura HistoriaPolonia "
 setka   .text "100"
 t_pusty .byte 0
 t_pobieram .text "Pobieram...", 0
@@ -2337,14 +2353,18 @@ e_pomoc .byte 0, 12, ZOLTY
         .text "R", 0
         .byte 6, 13, BIALY
         .text "pobierz ponownie", 0
+        .byte 7, 1, CYJAN
+        .text "K, Shift K", 0
+        .byte 7, 13, BIALY
+        .text "następny, poprzedni kanał", 0
         .byte 8, 1, CYJAN
-        .text "K", 0
-        .byte 8, 13, BIALY
-        .text "następny kanał", 0
-        .byte 9, 1, CYJAN
         .text "F2 F4 F6 F8", 0
-        .byte 9, 13, BIALY
+        .byte 8, 13, BIALY
         .text "TVP1, TVP2, Polsat, Sport", 0
+        .byte 9, 1, CYJAN
+        .text "Shift 5-8", 0
+        .byte 9, 13, BIALY
+        .text "TVP3, Kult., Hist., Polonia", 0
         .byte 11, 1, CYJAN
         .text "F1 F3 F5 F7", 0
         .byte 11, 13, CZERW
@@ -2458,14 +2478,18 @@ e_vic   .byte 0, 12, 7
         .text "R", 0
         .byte 6, 13, 1
         .text "pobierz ponownie", 0
+        .byte 7, 1, 3
+        .text "K, Shift K", 0
+        .byte 7, 13, 1
+        .text "następny, poprzedni kanał", 0
         .byte 8, 1, 3
-        .text "K", 0
-        .byte 8, 13, 1
-        .text "następny kanał", 0
-        .byte 9, 1, 3
         .text "F2 F4 F6 F8", 0
-        .byte 9, 13, 1
+        .byte 8, 13, 1
         .text "TVP1, TVP2, Polsat, Sport", 0
+        .byte 9, 1, 3
+        .text "Shift 5-8", 0
+        .byte 9, 13, 1
+        .text "TVP3, Kult., Hist., Polonia", 0
         .byte 11, 1, 1
         .text "Kolorowe przyciski:", 0
         .byte 12, 1, 10

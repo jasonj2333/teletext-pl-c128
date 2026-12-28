@@ -12,6 +12,10 @@ final class Zrodlo
         '2' => ['nazwa' => 'TVP2', 'url' => 'https://telegazeta.pl/sync/ncexp/TG2/'],
         '3' => ['nazwa' => 'Polsat', 'url' => 'http://gazetatvpolsat.pl/'],
         '4' => ['nazwa' => 'TVP Sport', 'url' => 'https://telegazeta.pl/sync/ncexp/SPO/'],
+        '5' => ['nazwa' => 'TVP3', 'url' => 'https://telegazeta.pl/sync/ncexp/OTV/'],
+        '6' => ['nazwa' => 'TVP Kultura', 'url' => 'https://telegazeta.pl/sync/ncexp/KUL/'],
+        '7' => ['nazwa' => 'TVP Historia', 'url' => 'https://telegazeta.pl/sync/ncexp/HIS/'],
+        '8' => ['nazwa' => 'TVP Polonia', 'url' => 'https://telegazeta.pl/sync/ncexp/SAT/'],
     ];
 
     /** Najstarsza kopia strony (w sekundach), jaką wolno pokazać, gdy nadawca nie odpowiada. */

@@ -78,7 +78,8 @@ sprawdz('uszkodzony obrazek: status 2', ord($zly['pakiet'][963]), 2);
 
 sprawdz('parametry poprawne', Telegazeta::parametry(['k' => '3', 's' => '250', 'p' => '07']), ['3', 250, 7]);
 sprawdz('kanał TVP Sport', Telegazeta::parametry(['k' => '4', 's' => '265', 'p' => '2']), ['4', 265, 2]);
-sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '5'])[0], '1');
+sprawdz('kanał TVP Polonia', Telegazeta::parametry(['k' => '8', 's' => '100', 'p' => '1']), ['8', 100, 1]);
+sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '9'])[0], '1');
 sprawdz('parametry błędne', Telegazeta::parametry(['k' => '../x', 's' => '999', 'p' => ['1']]), ['1', 100, 1]);
 // Awaria nadawcy: zapytania idą do nieczynnego pośrednika, więc żadne nie wyjdzie do sieci.
 putenv('http_proxy=http://127.0.0.1:9');
