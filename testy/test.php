@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/../src/Telegazeta.php';
 require __DIR__ . '/../src/Podglad.php';
 
-use Telegazeta\{Pakiet, Podglad, Rozpoznawanie, Telegazeta, Zrodlo};
+use Telegazeta\{Pakiet, Podglad, Rozpoznawanie, Telegazeta, Wlasna, Zrodlo};
 
 $bledy = 0;
 function sprawdz(string $opis, mixed $jest, mixed $ma): void
@@ -79,7 +79,8 @@ sprawdz('uszkodzony obrazek: status 2', ord($zly['pakiet'][963]), 2);
 sprawdz('parametry poprawne', Telegazeta::parametry(['k' => '3', 's' => '250', 'p' => '07']), ['3', 250, 7]);
 sprawdz('kanał TVP Sport', Telegazeta::parametry(['k' => '4', 's' => '265', 'p' => '2']), ['4', 265, 2]);
 sprawdz('kanał TVP Polonia', Telegazeta::parametry(['k' => '8', 's' => '100', 'p' => '1']), ['8', 100, 1]);
-sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '9'])[0], '1');
+sprawdz('własny kanał', Telegazeta::parametry(['k' => '9', 's' => '120', 'p' => '2']), ['9', 120, 2]);
+sprawdz('nieznany kanał: TVP1', Telegazeta::parametry(['k' => '0'])[0], '1');
 sprawdz('parametry błędne', Telegazeta::parametry(['k' => '../x', 's' => '999', 'p' => ['1']]), ['1', 100, 1]);
 // Awaria nadawcy: zapytania idą do nieczynnego pośrednika, więc żadne nie wyjdzie do sieci.
 putenv('http_proxy=http://127.0.0.1:9');
@@ -97,6 +98,43 @@ foreach ([['świeża kopia', 10, 0], ['awaria: kopia sprzed 50 minut', 3000, 0],
 sprawdz('awaria bez kopii', $zrodlo->pobierz('3', 101, 1)['status'], 2);
 array_map('unlink', glob("$tmp/*"));
 rmdir($tmp);
+
+// Własne strony z plików tekstowych
+mkdir($tmp);
+file_put_contents("$tmp/100.txt", "\u{FEFF}przyciski: 200 Dalej, 300 Żółw\r\n{tlo niebieski}{zolty}Cześć{11}{bialy}!\r\n{wysokie}Łąka\r\n{duze}{srodek}AB\r\n|1.\r\n|..\r\n|.1\r\n{nieznany}\r\n---\r\ndruga");
+file_put_contents("$tmp/250.txt", str_repeat("x\n", 25) . str_repeat('y', 41));
+file_put_contents("$tmp/900.txt", 'poza zakresem');
+$w = Telegazeta::wlasna($tmp, 100, 1);
+$p = $w['pakiet'];
+sprawdz('własna: rozmiar i nagłówek', [strlen($p), substr($p, 960, 26)], [Pakiet::ROZMIAR, "TG\x01\x00" . '9100250250200300      ']);
+sprawdz('własna: podstrony', [ord($p[1000]), ord($p[1001])], [1, 2]);
+sprawdz('własna: tekst i kolumna', $w['tekst'][0], 'Cześć     !');
+sprawdz('własna: żółty na niebieskim do końca wiersza', [ord($p[1024]), ord($p[1024 + 39])], [0xD2, 0xF2]);
+sprawdz('własna: podwójna wysokość', [$w['tekst'][1], $w['tekst'][2]], ['Łąka', '']);
+sprawdz('własna: podwójny rozmiar na środku', $w['tekst'][3], str_repeat(' ', 18) . 'AB');
+$obraz = Podglad::obraz($p);
+sprawdz('własna: grafika', [imagecolorat($obraz, 0, 45), imagecolorat($obraz, 8, 45), imagecolorat($obraz, 8, 53)], [0xFF0000, 0, 0xFF0000]);
+sprawdz('własna: nieznany znacznik zostaje tekstem', $w['tekst'][6], '{nieznany}');
+sprawdz('własna: przyciski', $w['tekst'][23], 'Dalej     Żółw');
+sprawdz('własna: bez uwag', $w['uwagi'], []);
+sprawdz('własna: druga podstrona', Telegazeta::wlasna($tmp, 100, 2)['tekst'][0], 'druga');
+sprawdz('własna: brak podstrony i strony', [ord(Telegazeta::wlasna($tmp, 100, 3)['pakiet'][963]), ord(Telegazeta::wlasna($tmp, 101, 1)['pakiet'][963])], [1, 1]);
+sprawdz('własna: uwagi o nadmiarze', count(Telegazeta::wlasna($tmp, 250, 1)['uwagi']), 2);
+array_map('unlink', glob("$tmp/*"));
+rmdir($tmp);
+$zle = [];
+$numery = (new Wlasna(__DIR__ . '/../strony'))->numery();
+foreach ($numery as $nr) {
+    for ($n = 1, $ile = 1; $n <= $ile; $n++) {
+        $w = Telegazeta::strona('9', $nr, $n);
+        $ile = ord($w['pakiet'][1001]);
+        $przyciski = array_map('intval', array_filter(str_split(substr($w['pakiet'], 974, 12), 3), 'ctype_digit'));
+        if ($w['uwagi'] || $w['uproszczone'] || array_diff($przyciski, $numery)) {
+            $zle[] = "$nr/$n";
+        }
+    }
+}
+sprawdz('strony z katalogu strony/ mieszczą się, a przyciski prowadzą do istniejących', $zle, []);
 
 sprawdz('nawigacja Polsatu', Zrodlo::nawigacja('<a href="../200/200_0001.htm">next</a>', 199, 1)['nastepna'], 200);
 

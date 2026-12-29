@@ -1,0 +1,20 @@
+przyciski: 100 Start, 110 O kanale, 111 Filmy, 120 Projekt
+{tlo czerwony}{wysokie}{bialy} CO JESZCZE NA KANALE
+
+{zielony}Commodore 64
+Ultimate64, stacja NFC 1541, Kung Fu
+Flash, SwinSID Nano, Basic, GEOS,
+nowe gry, w tym Santa's Workout
+
+{zielony}Vermeer po polsku
+Polska wersja gry z poprawkami,
+także na Amigę
+
+{zielony}Inne komputery i konsole
+ZX Spectrum i jego klony, Timex 2048,
+Amiga, Atari ST, Amstrad, stare PC,
+klony Atari 2600, PSOne, PS3
+
+{zielony}Z półki i ze strychu
+Przegląd kolekcji, programy z gazet,
+skarby szkolnego strychu

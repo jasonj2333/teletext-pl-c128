@@ -160,9 +160,9 @@ petla   jsr wolno               ; na czas czekania widac ekran 40-kolumnowy
         bcs +
         jsr cyfra
         jmp petla
-+       cmp #$21                ; Shift + 1-8: kanal
++       cmp #$21                ; Shift + 1-9: kanal
         bcc +
-        cmp #$29
+        cmp #$2a
         bcs +
         ora #$10
         tax
@@ -350,7 +350,7 @@ zn_brak sec
 nastkanal
         ldx kanal
         inx
-        cpx #'9'
+        cpx #'9'+1
         bcc ustkanal
 kanal1  ldx #'1'
         .byte $2c
@@ -368,7 +368,7 @@ poprzkanal
         dex
         cpx #'1'
         bcs ustkanal
-        ldx #'8'
+        ldx #'9'
         bne ustkanal
 
 wyjscie lda #0                  ; reset przywraca zwykly ekran i zestaw znakow
@@ -2307,7 +2307,7 @@ nazly   sec
         rts
 
 ; --- teksty -----------------------------------------------------------------
-nazwy   .text "TVP1    TVP2    Polsat  Sport   TVP3    Kultura HistoriaPolonia "
+nazwy   .text "TVP1    TVP2    Polsat  Sport   TVP3    Kultura HistoriaPolonia Moja TG "
 setka   .text "100"
 t_pusty .byte 0
 t_pobieram .text "Pobieram...", 0
@@ -2365,6 +2365,10 @@ e_pomoc .byte 0, 12, ZOLTY
         .text "Shift 5-8", 0
         .byte 9, 13, BIALY
         .text "TVP3, Kult., Hist., Polonia", 0
+        .byte 10, 1, CYJAN
+        .text "Shift 9", 0
+        .byte 10, 13, BIALY
+        .text "Moja TG (własne strony)", 0
         .byte 11, 1, CYJAN
         .text "F1 F3 F5 F7", 0
         .byte 11, 13, CZERW
@@ -2490,6 +2494,10 @@ e_vic   .byte 0, 12, 7
         .text "Shift 5-8", 0
         .byte 9, 13, 1
         .text "TVP3, Kult., Hist., Polonia", 0
+        .byte 10, 1, 3
+        .text "Shift 9", 0
+        .byte 10, 13, 1
+        .text "Moja TG (własne strony)", 0
         .byte 11, 1, 1
         .text "Kolorowe przyciski:", 0
         .byte 12, 1, 10

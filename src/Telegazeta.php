@@ -8,18 +8,36 @@ require_once __DIR__ . '/Zrodlo.php';
 require_once __DIR__ . '/Rozpoznawanie.php';
 require_once __DIR__ . '/Czcionka.php';
 require_once __DIR__ . '/Pakiet.php';
+require_once __DIR__ . '/Wlasna.php';
 
 /** Łączy pobieranie, rozpoznawanie i pakowanie strony. */
 final class Telegazeta
 {
     private const KATALOG = __DIR__ . '/..';
 
-    /** @return array{pakiet:string, tekst:list<string>, png:string, uproszczone:int} */
+    private const KANAL_WLASNY = '9';
+
+    /** @return array{pakiet:string, tekst:list<string>, png:string, uproszczone:int, uwagi?:list<string>} */
     public static function strona(string $kanal, int $strona, int $podstrona): array
     {
+        if ($kanal === self::KANAL_WLASNY) {
+            return self::wlasna(self::KATALOG . '/strony', $strona, $podstrona);
+        }
         $dane = (new Zrodlo(self::KATALOG . '/cache'))->pobierz($kanal, $strona, $podstrona);
 
         return self::przetworz($dane, $kanal, $strona, $podstrona);
+    }
+
+    public static function wlasna(string $katalog, int $strona, int $podstrona): array
+    {
+        $w = (new Wlasna($katalog))->strona($strona, $podstrona);
+        if ($w === null) {
+            return self::przetworz(['status' => 1, 'png' => '', 'htm' => ''], self::KANAL_WLASNY, $strona, $podstrona);
+        }
+        $pakiet = new Pakiet(new Czcionka(self::KATALOG . '/dane/czcionka-ascii.bin'));
+        $bajty = $pakiet->zbuduj($w['siatka'], ['kanal' => self::KANAL_WLASNY, 'strona' => $strona, 'podstrona' => $podstrona, 'status' => 0] + $w);
+
+        return ['pakiet' => $bajty, 'tekst' => Rozpoznawanie::tekst($w['siatka']), 'png' => '', 'uproszczone' => $pakiet->uproszczone, 'uwagi' => $w['uwagi']];
     }
 
     public static function przetworz(array $dane, string $kanal, int $strona, int $podstrona): array

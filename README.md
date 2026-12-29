@@ -3,12 +3,12 @@
 > Projekt powstał na podstawie [teletext-c128](https://github.com/The8BitTheory/teletext-c128), przeglądarki
 > niemieckiego ARD-Text na C128, której autorem jest The8BitTheory (Martin Goodwell). Szczegóły: [Pochodzenie](#pochodzenie).
 
-Pobiera polską telegazetę (TVP1, TVP2, TVP3, TVP Sport, Kultura, Historia, Polonia i Polsat) i zamienia ją na dane gotowe do wyświetlenia na układzie VDC
+Pobiera polską telegazetę (TVP1, TVP2, TVP3, TVP Sport, Kultura, Historia, Polonia i Polsat) oraz [własne strony](#własne-strony) i zamienia je na dane gotowe do wyświetlenia na układzie VDC
 w Commodore 128 z WiC64, Ultimate II+ albo TeensyROM. Wymaga PHP 8.3 z rozszerzeniami gd, curl i mbstring.
 
 - `index.php` – podgląd w przeglądarce: obraz złożony z pakietu obok oryginału
 - `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport,
-  5 = TVP3, 6 = TVP Kultura, 7 = TVP Historia, 8 = TVP Polonia; `s`: 100–899; `p`: podstrona)
+  5 = TVP3, 6 = TVP Kultura, 7 = TVP Historia, 8 = TVP Polonia, 9 = własne strony; `s`: 100–899; `p`: podstrona)
 - `php testy/test.php` – testy (bez internetu)
 
 C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<IP>/telegazeta-c128/strona.php?...`
@@ -37,6 +37,7 @@ ten obraz gaśnie, bo C128 pracuje wtedy z prędkością 2 MHz.
 | K, Shift+K | następny, poprzedni kanał |
 | F2, F4, F6, F8 | TVP1, TVP2, Polsat, TVP Sport |
 | Shift+5, 6, 7, 8 | TVP3, TVP Kultura, TVP Historia, TVP Polonia (Shift+1–4 to kanały z F2–F8) |
+| Shift+9 | Moja TG, czyli [własne strony](#własne-strony) |
 | F1, F3, F5, F7 | kolorowe przyciski z dolnego wiersza strony, od lewej |
 | H | pomoc |
 | A | adres konwertera (zapisywany na dyskietce w pliku `ADRES`) |
@@ -106,6 +107,26 @@ zły adres, zapora Windows); „Brak odpowiedzi” – minął czas; „Zły adr
 i `telegazeta-wszystkie.d64` oraz plik `telegazeta-teensy.prg`. Używa 64tass i c1541 (z VICE); ścieżki można podać
 w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki od nowa.
 
+## Własne strony
+
+Kanał 9 („Moja TG”) pokazuje pliki tekstowe z katalogu `strony/`. Nazwa pliku to numer strony, np. `100.txt` (100–899),
+kodowanie UTF-8. Wystarczy dodać albo zmienić plik, a potem nacisnąć R na C128. Strona ma 24 wiersze po 40 znaków.
+Podgląd: `index.php?k=9&s=100`; wypisuje też, co się nie zmieściło. Strony 100–140 to gotowy przykład.
+
+| Zapis | Działanie |
+|---|---|
+| `{zolty}` | kolor tekstu: `czarny`, `czerwony`, `zielony`, `zolty`, `niebieski`, `fioletowy`, `blekitny`, `bialy` |
+| `{tlo niebieski}` | kolor tła do końca wiersza albo do następnej zmiany |
+| `{wysokie}`, `{duze}` | cały wiersz podwójnej wysokości albo podwójnego rozmiaru (zajmuje dwa wiersze) |
+| `{srodek}` | wiersz wyśrodkowany |
+| `{15}` | dalszy ciąg od kolumny 15 (1–40) |
+| `---` | w osobnym wierszu: początek następnej podstrony |
+| `przyciski: 110 Kanał, 120 Projekt` | w osobnym wierszu: do czterech kolorowych przycisków na dole strony, nazwy do 9 znaków |
+| `\|11..22` | wiersz grafiki, do 80 pikseli: 1 czerwony, 2 zielony, 3 żółty, 4 niebieski, 5 fioletowy, 6 błękitny, 7 biały, kropka = puste |
+
+Kolory obowiązują do końca wiersza. Trzy kolejne wiersze grafiki tworzą jeden wiersz strony, a każde pole 2×3 piksele
+ma jeden kolor. Poprzednia i następna strona to sąsiednie pliki.
+
 ## Pakiet (zawsze 6656 bajtów, HTTP 200)
 
 | Bajt | Długość | Zawartość |
@@ -114,7 +135,7 @@ w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki 
 | 960 | 2 | `TG` |
 | 962 | 1 | wersja formatu (1) |
 | 963 | 1 | status: 0 = strona, 1 = brak strony, 2 = błąd pobierania (przy 1 i 2 pakiet zawiera planszę z komunikatem) |
-| 964 | 1 | kanał (`1`–`8`) |
+| 964 | 1 | kanał (`1`–`9`) |
 | 965 | 3 | numer strony |
 | 968 | 3 | poprzednia strona (spacje = brak) |
 | 971 | 3 | następna strona (spacje = brak) |

@@ -1,0 +1,21 @@
+przyciski: 100 Start, 120 Projekt, 122 Stacje, 130 Carty
+{tlo niebieski}{wysokie}{zolty} JAK TO DZIAŁA
+
+{tlo czerwony}{bialy} 1 NADAWCA   {tlo czarny}{15}Strona telegazety leży
+{15}w internecie jako obrazek.
+{7}{zolty}|
+{tlo zielony}{czarny} 2 KONWERTER {tlo czarny}{bialy}{15}Program w PHP rozpoznaje
+{15}na obrazku litery, kolory
+{15}i grafikę. Składa z nich
+{7}{zolty}|{bialy}{15}pakiet dla C128.
+{tlo blekitny}{czarny} 3 CART      {tlo czarny}{bialy}{15}Pobiera pakiet z sieci:
+{15}zawsze 6656 bajtów.
+{7}{zolty}|
+{tlo zolty}{czarny} 4 C128      {tlo czarny}{bialy}{15}Wgrywa znaki do układu
+{15}VDC i rysuje stronę.
+
+{zielony}Po co konwerter?
+Rozpoznawanie obrazka byłoby dla C128
+bardzo powolne. Serwer robi to za niego
+i dla każdej strony przygotowuje osobny
+zestaw 256 znaków.

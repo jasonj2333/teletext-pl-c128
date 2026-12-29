@@ -1,0 +1,36 @@
+przyciski: 100 Start, 121 Działanie, 122 Stacje, 130 Carty
+{tlo niebieski}{wysokie}{zolty} O PROJEKCIE{38}{bialy}1/2
+
+{wysokie}{zielony}Prawdziwa telegazeta na C128
+
+Ten program pokazuje aktualne strony
+polskich telegazet na zwykłym
+Commodore 128, na ekranie 80 kolumn.
+
+Zaczęło się od projektu teletext-c128,
+który wyświetla niemiecki ARD-Text.
+Autorem jest The8BitTheory.
+
+Nasza wersja ma polskie stacje, polskie
+litery i własny konwerter napisany
+w PHP. Program na C128 powstał od nowa
+w asemblerze 6502, z pomocą
+Claude Code.
+
+{blekitny}Dalszy ciąg: klawisz + (podstrona 2)
+---
+{tlo niebieski}{wysokie}{zolty} O PROJEKCIE{38}{bialy}2/2
+
+{zielony}Co jest potrzebne
+{zolty}*{bialy}{3}Commodore 128 z 64 KB pamięci VDC
+{zolty}*{bialy}{3}monitor 80-kolumnowy (RGBI)
+{zolty}*{bialy}{3}WiC64, Ultimate II+ lub TeensyROM
+{zolty}*{bialy}{3}konwerter na serwerze z PHP
+
+{zielony}Dwa monitory
+Na ekranie 40 kolumn widać listę
+klawiszy i adres konwertera.
+
+{zielony}Skąd wziąć program
+Kod, dyskietki i opis są za darmo:
+{blekitny}github.com/jasonj2333/teletext-pl-c128

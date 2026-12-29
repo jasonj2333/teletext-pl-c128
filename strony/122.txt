@@ -1,0 +1,21 @@
+przyciski: 100 Start, 120 Projekt, 121 Działanie, 123 Źródła
+{tlo niebieski}{wysokie}{zolty} STACJE I KLAWISZE
+
+{blekitny}Shift 1{12}{bialy}TVP1{22}{blekitny}Shift 5{32}{bialy}TVP3
+{blekitny}Shift 2{12}{bialy}TVP2{22}{blekitny}Shift 6{32}{bialy}Kultura
+{blekitny}Shift 3{12}{bialy}Polsat{22}{blekitny}Shift 7{32}{bialy}Historia
+{blekitny}Shift 4{12}{bialy}Sport{22}{blekitny}Shift 8{32}{bialy}Polonia
+
+{blekitny}Shift 9{12}{zolty}Moja TG - te strony
+
+{zielony}Poruszanie się
+{blekitny}K{12}{bialy}następna stacja
+{blekitny}Shift K{12}{bialy}poprzednia stacja
+{blekitny}0-9{12}{bialy}numer strony
+{blekitny}HOME{12}{bialy}strona 100
+{blekitny}+ -{12}{bialy}podstrony
+{blekitny}F1-F7{12}{bialy}kolorowe przyciski
+{blekitny}H{12}{bialy}pomoc
+
+Treść stacji należy do nadawców.
+Projekt nie jest z nimi związany.

@@ -1,0 +1,18 @@
+przyciski: 130 Carty, 132 Ultimate, 133 TeensyROM, 100 Start
+{tlo czerwony}{wysokie}{bialy} WiC64
+
+Moduł w porcie użytkownika (userport),
+z własnym procesorem i WiFi.
+
+{zielony}Jak pobiera stronę
+{zolty}1{bialy}{3}Program wysyła polecenie
+{3}"pobierz" i pełny adres strony.
+{zolty}2{bialy}{3}WiC64 łączy się z serwerem i sam
+{3}załatwia całą rozmowę.
+{zolty}3{bialy}{3}C128 dostaje samą treść strony.
+
+{zielony}Co warto wiedzieć
+{zolty}*{bialy}{3}Najprostszy sposób dla programu.
+{zolty}*{bialy}{3}Działa także z adresem https.
+{zolty}*{bialy}{3}Potrzebne nowe firmware (2.x).
+{zolty}*{bialy}{3}Program szuka go jako pierwszego.

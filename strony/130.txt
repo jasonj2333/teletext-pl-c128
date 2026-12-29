@@ -1,0 +1,22 @@
+przyciski: 131 WiC64, 132 Ultimate, 133 TeensyROM, 100 Start
+{tlo fioletowy}{wysokie}{bialy} TRZY CARTY, TRZY DROGI
+
+Strona jest zawsze ta sama. Różni się
+to, ile pracy bierze na siebie cart.
+
+{tlo czerwony}{bialy} WiC64 {tlo czarny}{36}{zolty}131
+Program podaje adres strony, a cart
+sam ją pobiera i oddaje gotową treść.
+
+{tlo zielony}{czarny} Ultimate II+ {tlo czarny}{36}{zolty}132
+Cart otwiera połączenie, a zapytanie
+do serwera wysyła już program.
+
+{tlo zolty}{czarny} TeensyROM {tlo czarny}{36}{zolty}133
+Cart udaje modem. Program dzwoni
+na adres serwera jak dawniej do BBS-u.
+
+{blekitny}{16}WiC64{23}Ultimate{33}Teensy
+Adres https{16}{zielony}tak{23}{czerwony}nie{33}{czerwony}nie
+Zapytanie{16}cart{23}program{33}program
+Plik{16}zwykły{23}zwykły{33}osobny

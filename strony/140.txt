@@ -1,0 +1,21 @@
+przyciski: 100 Start, 110 Kanał YT, 120 Projekt, 130 Carty
+{tlo blekitny}{wysokie}{czarny} ZRÓB WŁASNĄ TELEGAZETĘ
+
+Ta stacja to zwykłe pliki tekstowe
+w katalogu "strony" konwertera.
+
+{zolty}1{bialy}{3}Utwórz plik, na przykład 200.txt.
+{3}Nazwa to numer strony.
+{zolty}2{bialy}{3}Wpisz do 24 wierszy po 40 znaków.
+{zolty}3{bialy}{3}Kolory podaj w nawiasach
+{3}klamrowych: {zielony}zielony{bialy}, {zolty}zolty{bialy}...
+{zolty}4{bialy}{3}Wgraj plik na serwer i gotowe.
+
+{zielony}Można też użyć
+{wysokie}{fioletowy}wysokich liter{17}{tlo niebieski}{bialy} kolorowego tła 
+|11.11.22.22.33.33.44.44.55.55.66.66.77.77.11.11.22.22.33.33.44.44.55.55.66.66.77
+|.11.11.22.22.33.33.44.44.55.55.66.66.77.77.11.11.22.22.33.33.44.44.55.55.66.66.7
+|11.11.22.22.33.33.44.44.55.55.66.66.77.77.11.11.22.22.33.33.44.44.55.55.66.66.77
+oraz grafiki z klocków i podstron.
+
+{blekitny}Opis znaczników jest w pliku README.

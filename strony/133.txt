@@ -1,0 +1,19 @@
+przyciski: 130 Carty, 131 WiC64, 132 Ultimate, 100 Start
+{tlo zolty}{wysokie}{czarny} TeensyROM
+
+Cart z pamięcią na programy i siecią
+Ethernet. Dla C128 wygląda jak modem.
+
+{zielony}Jak pobiera stronę
+{zolty}1{bialy}{3}Program wybiera "numer", czyli
+{3}adres serwera: polecenie ATDT.
+{zolty}2{bialy}{3}Po słowie CONNECT wysyła
+{3}zapytanie HTTP.
+{zolty}3{bialy}{3}Odbiera stronę bajt po bajcie.
+
+{zielony}Co ustawić
+{zolty}*{bialy}{3}Special IO: Swift-Turbo/Modem.
+{zolty}*{bialy}{3}Firmware 0.9.1 albo nowsze.
+{zolty}*{bialy}{3}Adres musi zaczynać się od http://
+{zolty}*{bialy}{3}Osobny plik telegazeta-teensy.prg,
+{3}uruchamiany z menu karty.

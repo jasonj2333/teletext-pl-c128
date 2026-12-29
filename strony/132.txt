@@ -1,0 +1,19 @@
+przyciski: 130 Carty, 131 WiC64, 133 TeensyROM, 100 Start
+{tlo zielony}{wysokie}{czarny} Ultimate II+
+
+Cart z wirtualną stacją dysków, który
+ma też dostęp do sieci.
+
+{zielony}Jak pobiera stronę
+{zolty}1{bialy}{3}Program prosi o połączenie
+{3}z serwerem.
+{zolty}2{bialy}{3}Sam wysyła zapytanie HTTP.
+{zolty}3{bialy}{3}Odbiera dane porcjami i odcina
+{3}nagłówki, zostawiając stronę.
+
+{zielony}Co ustawić
+{zolty}*{bialy}{3}Włącz Command Interface.
+{zolty}*{bialy}{3}Wybierz Mount Disk. Run Disk
+{3}przełącza C128 w tryb 64.
+{zolty}*{bialy}{3}Adres musi zaczynać się od http://
+{zolty}*{bialy}{3}Klawisz U zmienia moduł.

@@ -1,0 +1,20 @@
+przyciski: 100 Start, 111 Filmy, 112 Tematy, 120 Projekt
+{tlo czerwony}{wysokie}{bialy} O KANALE
+
+{duze}{zolty}Jerzy Jasonek
+{blekitny}youtube.com/@jerzyjasonek
+
+Komputerowy kanał o ciekawostkach
+z szeroko rozumianej informatyki.
+
+{zielony}Co tu znajdziesz:
+{zolty}*{bialy}{3}retrokomputery: sprzęt, gry
+{3}i nowe dodatki do starych maszyn
+{zolty}*{bialy}{3}programy w językach
+{3}programowania dla dzieci
+{zolty}*{bialy}{3}przeróbki i własne projekty,
+{3}na przykład ta telegazeta
+
+{blekitny}Kanał powstał z myślą o uczniach,
+{blekitny}ale zaprasza wszystkich
+{blekitny}zainteresowanych.

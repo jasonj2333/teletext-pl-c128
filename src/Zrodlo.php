@@ -16,6 +16,7 @@ final class Zrodlo
         '6' => ['nazwa' => 'TVP Kultura', 'url' => 'https://telegazeta.pl/sync/ncexp/KUL/'],
         '7' => ['nazwa' => 'TVP Historia', 'url' => 'https://telegazeta.pl/sync/ncexp/HIS/'],
         '8' => ['nazwa' => 'TVP Polonia', 'url' => 'https://telegazeta.pl/sync/ncexp/SAT/'],
+        '9' => ['nazwa' => 'Moja TG', 'url' => ''], // własne strony z katalogu strony/ (klasa Wlasna)
     ];
 
     /** Najstarsza kopia strony (w sekundach), jaką wolno pokazać, gdy nadawca nie odpowiada. */

@@ -1,0 +1,21 @@
+przyciski: 100 Start, 120 Projekt, 121 Działanie, 130 Carty
+{tlo niebieski}{wysokie}{zolty} NA CZYM SIĘ OPIERA
+
+{zielony}teletext-c128
+The8BitTheory (Martin Goodwell)
+Pomysł, czcionka i ustawienia VDC
+
+{zielony}wic64-library
+Henning Liebenau
+Obsługa WiC64
+
+{zielony}1541ultimate, ultimateii-dos-lib
+Gideon Zweijtzer, Scott Hutter,
+Francesco Sblendorio
+Obsługa sieci w Ultimate II+
+
+{zielony}TeensyROM
+Travis Smith
+Modem i sieć w TeensyROM
+
+{srodek}{wysokie}{zolty}Dziękujemy!

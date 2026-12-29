@@ -1,0 +1,21 @@
+przyciski: 100 Start, 110 O kanale, 112 Tematy, 130 Carty
+{tlo czerwony}{wysokie}{bialy} FILMY O COMMODORE 128
+
+{zolty}Polska telegazeta na Commodore 128
+{zolty}z WiC64
+Pierwszy pokaz tego programu:
+TVP1, TVP2 i Polsat na 80 kolumnach.
+
+{zolty}Internet na C128 z użyciem WiC64,
+{zolty}Ultimate II+L i TeensyROM
+Trzy carty i trzy drogi do sieci.
+Więcej o nich na stronie {zolty}130{bialy}.
+
+{zolty}Mój Commodore 128 DCR
+Niewykorzystana perełka z kolekcji.
+
+{zolty}Kung Fu Flash 2 we współpracy z C128
+
+{zolty}Arlasoft Soccer - gramy na C128
+
+{blekitny}Szukaj na: youtube.com/@jerzyjasonek

@@ -51,6 +51,7 @@ Podstrona <?= $p ?>/<?= $podstron ?>&nbsp;
 <?php if ($w['png'] !== ''): ?><figure><figcaption>Oryginał nadawcy</figcaption><img alt="Oryginał" src="data:image/png;base64,<?= base64_encode($w['png']) ?>"></figure><?php endif ?>
 </div>
 <details><summary>Rozpoznany tekst</summary><pre><?= htmlspecialchars(implode("\n", $w['tekst'])) ?></pre></details>
+<?php foreach ($w['uwagi'] ?? [] as $uwaga): ?><p>Uwaga: <?= htmlspecialchars($uwaga) ?></p><?php endforeach ?>
 <?php if ($w['uproszczone']): ?><p>Pola uproszczone z braku miejsca w zestawie znaków: <?= $w['uproszczone'] ?></p><?php endif ?>
 </body>
 </html>
