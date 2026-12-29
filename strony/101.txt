@@ -1,0 +1,22 @@
+przyciski: 100 Start, 110 Kanał YT, 120 Projekt, 200 Opisy
+{tlo bialy}{wysokie}{niebieski} INDEKS STRON
+
+{zielony}KANAŁ NA YOUTUBE{23}CARTY W PROJEKCIE
+{zolty}110{bialy} O kanale{23}{zolty}130{bialy} Trzy drogi
+{zolty}111{bialy} Filmy o C128{23}{zolty}131{bialy} WiC64
+{zolty}112{bialy} Inne tematy{23}{zolty}132{bialy} Ultimate II+
+{23}{zolty}133{bialy} TeensyROM
+{zielony}POLSKA TELEGAZETA
+{zolty}120{bialy} O projekcie{23}{zielony}OPISY CARTÓW
+{zolty}121{bialy} Jak to działa{23}{zolty}200{bialy} Spis opisów
+{zolty}122{bialy} Stacje, klawisze{23}{zolty}210{bialy} WiC64
+{zolty}123{bialy} Źródła{23}{zolty}220{bialy} Ultimate II+
+{zolty}124{bialy} Wersja na C64{23}{zolty}230{bialy} TeensyROM
+{23}{zolty}240{bialy} Porównanie
+{zielony}TA TELEGAZETA
+{zolty}100{bialy} Strona główna{23}{zielony}GRA
+{zolty}101{bialy} Indeks stron{23}{zolty}150{bialy} Vermeer
+{zolty}140{bialy} Zrób własną telegazetę
+
+{blekitny}Wpisz numer strony albo przeglądaj
+{blekitny}strony po kolei kursorami w bok.

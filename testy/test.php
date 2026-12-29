@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/../src/Telegazeta.php';
 require __DIR__ . '/../src/Podglad.php';
 
-use Telegazeta\{Czcionka64, Pakiet, Pakiet64, Podglad, Rozpoznawanie, Telegazeta, Wlasna, Zrodlo};
+use Telegazeta\{Czcionka, Czcionka64, Pakiet, Pakiet64, Podglad, Rozpoznawanie, Telegazeta, Wlasna, Zrodlo};
 
 $bledy = 0;
 function sprawdz(string $opis, mixed $jest, mixed $ma): void
@@ -146,6 +146,18 @@ foreach ($numery as $nr) {
 }
 sprawdz('strony z katalogu strony/ mieszczą się, a przyciski prowadzą do istniejących', $zle, []);
 
+$czcionka = new Czcionka(__DIR__ . '/../dane/czcionka-ascii.bin');
+$nieznane = [];
+foreach ($numery as $nr) {
+    foreach (array_unique(mb_str_split(str_replace(["\r", "\n"], '', file_get_contents(__DIR__ . "/../strony/$nr.txt")))) as $znak) {
+        if (! $czcionka->maZnak($znak)) {
+            $nieznane[] = "$nr: $znak";
+        }
+    }
+}
+sprawdz('strony z katalogu strony/ mają tylko znaki z czcionki', $nieznane, []);
+$indeks = implode(' ', Telegazeta::strona('9', 101, 1)['tekst']);
+sprawdz('indeks na stronie 101 zawiera wszystkie strony', array_filter($numery, static fn ($nr) => ! str_contains($indeks, "$nr ")), []);
 sprawdz('nawigacja Polsatu', Zrodlo::nawigacja('<a href="../200/200_0001.htm">next</a>', 199, 1)['nastepna'], 200);
 
 echo $bledy ? "\nBłędów: $bledy\n" : "\nWszystkie testy przeszły.\n";

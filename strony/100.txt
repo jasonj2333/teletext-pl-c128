@@ -1,5 +1,5 @@
-przyciski: 110 Kanał YT, 120 Projekt, 130 Carty, 140 Zrób sam
-{tlo niebieski}{zolty} Jerzy Jasonek{bialy}{28}Retro na C128
+przyciski: 110 Kanał YT, 120 Projekt, 130 Carty, 101 Indeks
+{tlo niebieski}{zolty} Jerzy Jasonek{bialy}{25}Indeks stron {zolty}101
 
 |111111..333333..22......666666...4444....5555...111111..333333..222222...6666
 |111111..333333..22......666666..444444..555555..111111..333333..222222..666666
@@ -10,7 +10,7 @@ przyciski: 110 Kanał YT, 120 Projekt, 130 Carty, 140 Zrób sam
 |..11....333333..222222..666666..444444..55..55..111111..333333....22....66..66
 |..11....333333..222222..666666...4444...55..55..111111..333333....22....66..66
 
-{srodek}{wysokie}{bialy}własne strony na Commodore 128
+{srodek}{wysokie}{bialy}własne strony na Commodore 64/128
 
 {blekitny} KANAŁ NA YOUTUBE
  O kanale{36}{zolty}110
@@ -21,7 +21,7 @@ przyciski: 110 Kanał YT, 120 Projekt, 130 Carty, 140 Zrób sam
  O projekcie{36}{zolty}120
  Jak to działa{36}{zolty}121
  Osiem polskich stacji{36}{zolty}122
- Na czym się opiera{36}{zolty}123
+ Wersja na C64{36}{zolty}124
 
 {blekitny} CARTY Z INTERNETEM
  Jak pobierają telegazetę{36}{zolty}130

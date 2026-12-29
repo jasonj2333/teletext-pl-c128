@@ -1,4 +1,4 @@
-przyciski: 100 Start, 110 O kanale, 111 Filmy, 120 Projekt
+przyciski: 100 Start, 110 O kanale, 111 Filmy, 150 Vermeer
 {tlo czerwony}{wysokie}{bialy} CO JESZCZE NA KANALE
 
 {zielony}Commodore 64
@@ -6,7 +6,7 @@ Ultimate64, stacja NFC 1541, Kung Fu
 Flash, SwinSID Nano, Basic, GEOS,
 nowe gry, w tym Santa's Workout
 
-{zielony}Vermeer po polsku
+{zielony}Vermeer po polsku{36}{zolty}150
 Polska wersja gry z poprawkami,
 także na Amigę
 

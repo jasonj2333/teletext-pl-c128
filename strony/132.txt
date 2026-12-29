@@ -17,3 +17,5 @@ ma też dostęp do sieci.
 {3}przełącza C128 w tryb 64.
 {zolty}*{bialy}{3}Adres musi zaczynać się od http://
 {zolty}*{bialy}{3}Klawisz U zmienia moduł.
+
+{blekitny}Wersja dla trybu 64: strona {zolty}124

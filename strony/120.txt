@@ -31,6 +31,9 @@ Claude Code.
 Na ekranie 40 kolumn widać listę
 klawiszy i adres konwertera.
 
+{zielony}Mam tylko C64
+Jest wersja dla Ultimate: strona {zolty}124
+
 {zielony}Skąd wziąć program
 Kod, dyskietki i opis są za darmo:
 {blekitny}github.com/jasonj2333/teletext-pl-c128

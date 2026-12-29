@@ -1,0 +1,21 @@
+przyciski: 100 Start, 120 Projekt, 132 Ultimate, 101 Indeks
+{tlo niebieski}{wysokie}{zolty} WERSJA NA C64
+
+{wysokie}{zielony}Te strony także na zwykłym C64
+
+Osobny program pokazuje tylko tę
+telegazetę, bez stacji telewizyjnych.
+Wystarczy ekran 40 kolumn.
+
+{zielony}Co jest potrzebne
+{zolty}*{bialy}{3}Ultimate 64, C64 Ultimate albo
+{3}C64 lub C128 z Ultimate II+
+{zolty}*{bialy}{3}sieć i włączony Command Interface
+{zolty}*{bialy}{3}dyskietka telegazeta-c64.d64,
+{3}uruchamiana opcją Run Disk
+
+{zielony}Czym się różni od wersji na C128
+{zolty}*{bialy}{3}Serwer wysyła gotowy obraz strony.
+{zolty}*{bialy}{3}Litery mają 8x8 punktów, według
+{3}font8x8 (Daniel Hepper).
+{zolty}*{bialy}{3}Nie działa z WiC64 i TeensyROM.

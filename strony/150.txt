@@ -1,0 +1,110 @@
+przyciski: 100 Start, 110 Kanał YT, 112 Tematy, 101 Indeks
+{tlo fioletowy}{wysokie}{zolty} VERMEER PO POLSKU{38}{bialy}1/5
+
+{srodek}{duze}{zolty}VERMEER
+{srodek}Ariolasoft, 1987. Autor: Ralf Glau
+
+Rok 1918. Zaginęła wielka kolekcja
+sztuki bogatego przedsiębiorcy,
+a obrazy wypływają na aukcjach
+w całym świecie.
+
+Zarób na plantacjach i giełdzie,
+odkup 40 obrazów i nie daj się
+fałszerzowi, który nazywa się
+Vico Vermeer.
+
+{zielony}Wersje po polsku{23}Podstrona
+C64{23}{zolty}3
+C64 z pamięcią REU{23}{zolty}4
+Commodore 128{23}{zolty}5
+
+{blekitny}Do pobrania: vermeer.jasonek.pl
+---
+{tlo fioletowy}{wysokie}{zolty} JAK SIĘ GRA{38}{bialy}2/5
+
+Strategia ekonomiczna dla 1-4 graczy.
+Gra dla jednej osoby to trening.
+
+{zolty}1{bialy}{3}Podróżuj po 18 miastach świata.
+{zolty}2{bialy}{3}Kup ziemię, zatrudnij ludzi i siej
+{3}kawę, herbatę, tytoń lub kakao.
+{zolty}3{bialy}{3}Sprzedawaj plony w Londynie
+{3}i Nowym Jorku.
+{zolty}4{bialy}{3}Graj na giełdzie i kursie dolara.
+{zolty}5{bialy}{3}Kupuj obrazy na aukcjach.
+{zolty}6{bialy}{3}Sprawdzaj, czy to nie falsyfikaty.
+
+Gra kończy się, gdy gracze mają
+wszystkie 40 obrazów. Zwycięzcę
+wskazuje testament.
+
+{zielony}Sterowanie:{bialy} joystick w porcie 2
+albo klawiatura
+---
+{tlo niebieski}{wysokie}{zolty} VERMEER: WERSJA NA C64{38}{bialy}3/5
+
+{zielony}Potrzebne
+C64 i stacja 1541. Działa także
+z prawdziwej dyskietki 5,25 cala.
+
+{zielony}Co jest po polsku
+{zolty}*{bialy}{3}menu, komunikaty i raporty
+{zolty}*{bialy}{3}wiadomości z gazet i nazwy miast
+{zolty}*{bialy}{3}testament
+{zolty}*{bialy}{3}instrukcja w grze, 16 stron
+
+Zasady gry są takie jak w oryginale.
+Napisy nie mają polskich liter.
+Ta wersja nie ma galerii obrazów.
+
+Podstawą jest angielskie tłumaczenie
+Goat/Laxity z 2014 roku.
+
+{blekitny}Plik:{bialy}{8}Vermeer_PL.d64
+{blekitny}Start:{bialy}{8}LOAD"*",8,1 i RUN
+---
+{tlo niebieski}{wysokie}{zolty} VERMEER: C64 Z REU{38}{bialy}4/5
+
+To samo co wersja na C64, a do tego
+{zolty}galeria wszystkich 40 obrazów{bialy}.
+
+{zielony}Potrzebne
+{zolty}*{bialy}{3}C64 z pamięcią REU 512 KB, także
+{3}z Ultimate lub Kung Fu Flash 2
+{zolty}*{bialy}{3}stacja 1581 albo jej emulacja
+Bez REU gra działa bez galerii.
+
+{zielony}Jak działa galeria
+W dziale kolekcji wybierz GALERIA.
+Twoje obrazy wiszą na ścianach sali.
+Joystick w bok wybiera obraz, a FIRE
+go powiększa.
+
+Obrazy mają 160x200 punktów
+i 16 kolorów.
+
+{blekitny}Plik:{bialy}{8}Vermeer_PL_REU.d81
+{blekitny}Start:{bialy}{8}LOAD"*",8,1 i RUN
+---
+{tlo niebieski}{wysokie}{zolty} VERMEER: C128{38}{bialy}5/5
+
+Gra toczy się w trybie C64, ale
+korzysta z dodatków C128.
+
+{zolty}*{bialy}{3}Galeria bez REU: obrazy z dyskietki
+{3}przechowuje pamięć układu VDC.
+{zolty}*{bialy}{3}Panel na monitorze 80 kolumn:
+{3}pieniądze i obrazy graczy, ostatnie
+{3}zakupy, wiadomości z gazet.
+{zolty}*{bialy}{3}Ekran startowy 80 kolumn
+{3}z "Dziewczyną z perłą".
+
+{zielony}Potrzebne:{bialy} stacja 1571 albo 1581
+
+{blekitny}Plik:{bialy}{8}Vermeer_PL_C128.d71 lub .d81
+{blekitny}Start:{bialy}{8}włącz C128 z dyskietką
+{8}w stacji albo wpisz BOOT
+
+{fioletowy}Jest też polska wersja na Amigę.
+{blekitny}Do pobrania: vermeer.jasonek.pl
