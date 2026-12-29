@@ -9,7 +9,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/../src/Telegazeta.php';
 require __DIR__ . '/../src/Podglad.php';
 
-use Telegazeta\{Pakiet, Podglad, Rozpoznawanie, Telegazeta, Wlasna, Zrodlo};
+use Telegazeta\{Czcionka64, Pakiet, Pakiet64, Podglad, Rozpoznawanie, Telegazeta, Wlasna, Zrodlo};
 
 $bledy = 0;
 function sprawdz(string $opis, mixed $jest, mixed $ma): void
@@ -117,6 +117,16 @@ sprawdz('własna: grafika', [imagecolorat($obraz, 0, 45), imagecolorat($obraz, 8
 sprawdz('własna: nieznany znacznik zostaje tekstem', $w['tekst'][6], '{nieznany}');
 sprawdz('własna: przyciski', $w['tekst'][23], 'Dalej     Żółw');
 sprawdz('własna: bez uwag', $w['uwagi'], []);
+$p64 = Pakiet64::zbuduj($w['siatka'], $w['info']);
+sprawdz('C64: rozmiar i nagłówek', [strlen($p64), substr($p64, 0, 26), ord($p64[41])], [Pakiet64::ROZMIAR, "TG\x02\x00" . '9100250250200300      ', 2]);
+sprawdz('C64: kolory: żółty na niebieskim, grafika czerwona, tekst jaśniejszy', [ord($p64[Pakiet64::KOLORY]), ord($p64[Pakiet64::KOLORY + 5 * 40]), ord($p64[Pakiet64::KOLORY + 23 * 40])], [0x76, 0x20, 0xA0]);
+sprawdz('C64: grafika 2x3', bin2hex(substr($p64, Pakiet64::OBRAZ + 5 * 320, 8)), 'f0f0f000000f0f0f');
+$rozne = [];
+foreach (mb_str_split(Czcionka64::POLSKIE . 'acelnoszACELNOSZ') as $znak) {
+    $rozne[Czcionka64::znak($znak)] = true;
+}
+sprawdz('C64: każda polska litera ma własny wzór', count($rozne), 34);
+sprawdz('C64: strona z komunikatem', strlen(Pakiet64::zbuduj($brak['siatka'], $brak['info'])), Pakiet64::ROZMIAR);
 sprawdz('własna: druga podstrona', Telegazeta::wlasna($tmp, 100, 2)['tekst'][0], 'druga');
 sprawdz('własna: brak podstrony i strony', [ord(Telegazeta::wlasna($tmp, 100, 3)['pakiet'][963]), ord(Telegazeta::wlasna($tmp, 101, 1)['pakiet'][963])], [1, 1]);
 sprawdz('własna: uwagi o nadmiarze', count(Telegazeta::wlasna($tmp, 250, 1)['uwagi']), 2);

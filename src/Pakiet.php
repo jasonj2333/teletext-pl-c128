@@ -81,11 +81,11 @@ final class Pakiet
             }
         }
 
-        return $kody . $this->naglowek($info) . str_pad($atrybuty, 1024, "\0") . self::zapiszZestaw($zestaw);
+        return $kody . self::naglowek($info) . str_pad($atrybuty, 1024, "\0") . self::zapiszZestaw($zestaw);
     }
 
-    /** Strona z komunikatem, w tym samym formacie co zwykła. */
-    public function komunikat(array $linie, array $info): string
+    /** Strona z komunikatem */
+    public static function siatkaKomunikatu(array $linie): array
     {
         $puste = ['typ' => 'Z', 'wartosc' => ' ', 'czesc' => 'N', 'znak' => 0xFFFFFF, 'tlo' => 0x000000];
         $siatka = array_fill(0, 24, array_fill(0, 40, $puste));
@@ -95,7 +95,7 @@ final class Pakiet
             }
         }
 
-        return $this->zbuduj($siatka, $info);
+        return $siatka;
     }
 
     private function wzor(array $p): string
@@ -104,19 +104,10 @@ final class Pakiet
             $p['typ'] === 'X' => Czcionka::przeskaluj($p['wartosc']),
             $p['typ'] === 'M', $p['typ'] === 'S' => Czcionka::grafika($p['wartosc'], $p['typ'] === 'S'),
             $this->czcionka->maZnak($p['wartosc']) => $this->czcionka->znak($p['wartosc']),
-            default => Czcionka::przeskaluj(self::wzorZrodlowy($p['wartosc'])),
+            default => Czcionka::przeskaluj(Czcionka::wzorZrodlowy($p['wartosc'])),
         };
 
         return Rozpoznawanie::powieksz($bity, 16, 9, $p['czesc']);
-    }
-
-    /** Rzadki znak (np. §) bez wzoru 16x9: bierzemy jego kształt z telegazety. */
-    private static function wzorZrodlowy(string $znak): string
-    {
-        static $znaki = null;
-        $znaki ??= require __DIR__ . '/../dane/znaki.php';
-
-        return implode('', array_map(static fn ($w) => sprintf('%012b', hexdec($w)), str_split($znaki[$znak] ?? $znaki['?'], 3)));
     }
 
     private function najblizszy(string $wzor, array $zestaw): int
@@ -138,10 +129,11 @@ final class Pakiet
         return self::KOLORY[$rgb] ?? (($rgb >> 16 & 0x80) >> 4 | ($rgb >> 8 & 0x80) >> 5 | ($rgb & 0x80) >> 6);
     }
 
-    private function naglowek(array $i): string
+    /** Nagłówek 64 bajty, wspólny z Pakiet64 */
+    public static function naglowek(array $i, int $wersja = 1): string
     {
         $nr = static fn (int $s): string => $s ? sprintf('%03d', $s) : '   ';
-        $h = "TG\x01" . chr($i['status']) . $i['kanal'] . $nr($i['strona']) . $nr($i['poprzednia'] ?? 0) . $nr($i['nastepna'] ?? 0);
+        $h = 'TG' . chr($wersja) . chr($i['status']) . $i['kanal'] . $nr($i['strona']) . $nr($i['poprzednia'] ?? 0) . $nr($i['nastepna'] ?? 0);
         for ($n = 0; $n < 4; $n++) {
             $h .= $nr($i['przyciski'][$n] ?? 0);
         }

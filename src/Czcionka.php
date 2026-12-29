@@ -110,6 +110,15 @@ final class Czcionka
         return $wynik;
     }
 
+    /** Rzadki znak (np. §) bez wzoru 16x9: jego kształt 12x14 z telegazety. */
+    public static function wzorZrodlowy(string $znak): string
+    {
+        static $znaki = null;
+        $znaki ??= require __DIR__ . '/../dane/znaki.php';
+
+        return implode('', array_map(static fn ($w) => sprintf('%012b', hexdec($w)), str_split($znaki[$znak] ?? $znaki['?'], 3)));
+    }
+
     private function ascii(int $kod): string
     {
         $bity = '';

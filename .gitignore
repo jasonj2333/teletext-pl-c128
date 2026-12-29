@@ -1,3 +1,4 @@
 /cache/*
 !/cache/.htaccess
 /c128/build/
+/c64/build/

@@ -8,6 +8,8 @@ require_once __DIR__ . '/Zrodlo.php';
 require_once __DIR__ . '/Rozpoznawanie.php';
 require_once __DIR__ . '/Czcionka.php';
 require_once __DIR__ . '/Pakiet.php';
+require_once __DIR__ . '/Czcionka64.php';
+require_once __DIR__ . '/Pakiet64.php';
 require_once __DIR__ . '/Wlasna.php';
 
 /** Łączy pobieranie, rozpoznawanie i pakowanie strony. */
@@ -17,7 +19,7 @@ final class Telegazeta
 
     private const KANAL_WLASNY = '9';
 
-    /** @return array{pakiet:string, tekst:list<string>, png:string, uproszczone:int, uwagi?:list<string>} */
+    /** @return array{pakiet:string, siatka:array, info:array, tekst:list<string>, png:string, uproszczone:int, uwagi?:list<string>} */
     public static function strona(string $kanal, int $strona, int $podstrona): array
     {
         if ($kanal === self::KANAL_WLASNY) {
@@ -35,9 +37,10 @@ final class Telegazeta
             return self::przetworz(['status' => 1, 'png' => '', 'htm' => ''], self::KANAL_WLASNY, $strona, $podstrona);
         }
         $pakiet = new Pakiet(new Czcionka(self::KATALOG . '/dane/czcionka-ascii.bin'));
-        $bajty = $pakiet->zbuduj($w['siatka'], ['kanal' => self::KANAL_WLASNY, 'strona' => $strona, 'podstrona' => $podstrona, 'status' => 0] + $w);
+        $info = ['kanal' => self::KANAL_WLASNY, 'strona' => $strona, 'podstrona' => $podstrona, 'status' => 0] + $w;
+        $bajty = $pakiet->zbuduj($w['siatka'], $info);
 
-        return ['pakiet' => $bajty, 'tekst' => Rozpoznawanie::tekst($w['siatka']), 'png' => '', 'uproszczone' => $pakiet->uproszczone, 'uwagi' => $w['uwagi']];
+        return ['pakiet' => $bajty, 'siatka' => $w['siatka'], 'info' => $info, 'tekst' => Rozpoznawanie::tekst($w['siatka']), 'png' => '', 'uproszczone' => $pakiet->uproszczone, 'uwagi' => $w['uwagi']];
     }
 
     public static function przetworz(array $dane, string $kanal, int $strona, int $podstrona): array
@@ -48,9 +51,10 @@ final class Telegazeta
         if ($dane['status'] === 0) {
             try {
                 $siatka = (new Rozpoznawanie(self::KATALOG . '/dane/znaki.php'))->siatka($dane['png']);
-                $bajty = $pakiet->zbuduj($siatka, $info + Zrodlo::nawigacja($dane['htm'], $strona, $podstrona));
+                $pelne = $info + Zrodlo::nawigacja($dane['htm'], $strona, $podstrona);
+                $bajty = $pakiet->zbuduj($siatka, $pelne);
 
-                return ['pakiet' => $bajty, 'tekst' => Rozpoznawanie::tekst($siatka), 'png' => $dane['png'], 'uproszczone' => $pakiet->uproszczone];
+                return ['pakiet' => $bajty, 'siatka' => $siatka, 'info' => $pelne, 'tekst' => Rozpoznawanie::tekst($siatka), 'png' => $dane['png'], 'uproszczone' => $pakiet->uproszczone];
             } catch (\RuntimeException) {
                 $info['status'] = 2;
             }
@@ -59,8 +63,9 @@ final class Telegazeta
         $linie = $info['status'] === 1
             ? ["Nie ma strony $strona/$podstrona", 'Wpisz inny numer strony']
             : ['Nie udało się pobrać strony', 'Spróbuj ponownie za chwilę'];
+        $siatka = Pakiet::siatkaKomunikatu($linie);
 
-        return ['pakiet' => $pakiet->komunikat($linie, $info), 'tekst' => $linie, 'png' => '', 'uproszczone' => 0];
+        return ['pakiet' => $pakiet->zbuduj($siatka, $info), 'siatka' => $siatka, 'info' => $info, 'tekst' => $linie, 'png' => '', 'uproszczone' => 0];
     }
 
     /** Odczytuje k, s, p z adresu; błędne wartości zastępuje domyślnymi. @return array{0:string,1:int,2:int} */

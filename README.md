@@ -9,6 +9,7 @@ w Commodore 128 z WiC64, Ultimate II+ albo TeensyROM. Wymaga PHP 8.3 z rozszerze
 - `index.php` – podgląd w przeglądarce: obraz złożony z pakietu obok oryginału
 - `strona.php?k=1&s=100&p=01` – pakiet dla C128 (`k`: 1 = TVP1, 2 = TVP2, 3 = Polsat, 4 = TVP Sport,
   5 = TVP3, 6 = TVP Kultura, 7 = TVP Historia, 8 = TVP Polonia, 9 = własne strony; `s`: 100–899; `p`: podstrona)
+- to samo z `&f=64` – [pakiet dla C64](#pakiet-dla-c64)
 - `php testy/test.php` – testy (bez internetu)
 
 C128 nie zna adresów `*.test`, więc łączy się przez IP komputera: `http://<IP>/telegazeta-c128/strona.php?...`
@@ -107,6 +108,18 @@ zły adres, zapora Windows); „Brak odpowiedzi” – minął czas; „Zły adr
 i `telegazeta-wszystkie.d64` oraz plik `telegazeta-teensy.prg`. Używa 64tass i c1541 (z VICE); ścieżki można podać
 w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki od nowa.
 
+## Program na C64
+
+`telegazeta-c64.d64` pokazuje tylko [własne strony](#własne-strony) (kanał 9), na zwykłym ekranie C64 w 40 kolumnach.
+Potrzebne: Ultimate 64, C64 Ultimate albo Ultimate II+ z siecią i włączonym **Command Interface**. Działa też w trybie 64 na C128.
+
+Dyskietkę można uruchomić opcją **Run Disk** albo wpisać `LOAD"TELEGAZETA64",8` i `RUN`. Klawisze są takie jak na C128:
+0–9, kursory, + −, HOME, R, F1/F3/F5/F7, H (pomoc), A (adres konwertera, zapisywany w pliku `ADRES`), X (reset).
+Komunikat „Stary konwerter” oznacza, że na serwerze nie ma jeszcze plików z obsługą `f=64`.
+
+Budowanie: `php c64/buduj.php http://<IP>/telegazeta-c128` tworzy `c64/build/telegazeta-c64.d64`. Obsługa karty i pliku
+z adresem jest wspólna z programem na C128 (`c128/ultimate.asm`, `c128/adres.asm`).
+
 ## Własne strony
 
 Kanał 9 („Moja TG”) pokazuje pliki tekstowe z katalogu `strony/`. Nazwa pliku to numer strony, np. `100.txt` (100–899),
@@ -152,6 +165,18 @@ Zestaw jest inny dla każdej strony i trzeba go wgrać do VDC przed jej narysowa
 oraz części liter o podwójnej wysokości i szerokości. Pierwszy wzór to kod 32, ostatni to kod 31, tak jak w pliku
 `TXTCHARSET3.VDC`. Cyfry, wielkie litery, spacja i `. / : + -` są zawsze pod kodami ASCII (na pasek stanu).
 
+## Pakiet dla C64
+
+`strona.php?...&f=64` zwraca zawsze 9280 bajtów: gotowy obraz hires, który program tylko pokazuje.
+
+| Bajt | Długość | Zawartość |
+|---|---|---|
+| 0 | 64 | nagłówek jak w bajtach 960–1023 pakietu dla C128, ale z wersją formatu 2 |
+| 64 | 7680 | obraz: 24 wiersze × 40 pól po 8 bajtów, 1 = piksel w kolorze znaku |
+| 7744 | 512 | zera (miejsce na pasek stanu) |
+| 8256 | 960 | kolory pól: starsze 4 bity = znak, młodsze = tło (numery kolorów C64) |
+| 9216 | 64 | zera |
+
 ## Pochodzenie
 
 **[teletext-c128](https://github.com/The8BitTheory/teletext-c128)** – The8BitTheory (Martin Goodwell), 2025.
@@ -164,6 +189,9 @@ Stamtąd pochodzą:
 
 **[wic64-library](https://github.com/WiC64-Team/wic64-library)** – Henning Liebenau, 2023.
 Na jej podstawie napisana jest obsługa protokołu WiC64 w `c128/telegazeta.asm`.
+
+Kształty liter 8×8 dla C64 są według [font8x8](https://github.com/dhepper/font8x8) (Daniel Hepper, domena publiczna);
+polskie litery są dorysowane.
 
 Obsługa Ultimate II+ jest napisana według dokumentacji i źródeł projektów
 [1541ultimate](https://github.com/GideonZ/1541ultimate) (Gideon Zweijtzer)
