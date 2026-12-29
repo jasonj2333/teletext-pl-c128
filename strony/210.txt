@@ -1,0 +1,83 @@
+przyciski: 200 Spis, 220 Ultimate, 230 TeensyROM, 240 Tabela
+{tlo czerwony}{wysokie}{bialy} WiC64: CO TO JEST{38}1/4
+
+Moduł WiFi do user portu.
+Pasuje do C64, C128, SX-64 i VIC-20.
+
+{zielony}Budowa
+{zolty}*{bialy}{3}Układ ESP32: dwa rdzenie i WiFi
+{zolty}*{bialy}{3}Mały ekran OLED: adres IP, sieć,
+{3}ostatnie polecenie
+{zolty}*{bialy}{3}Przycisk RESET komputera
+{zolty}*{bialy}{3}Zasilanie z portu, bez zasilacza
+
+{zielony}Skąd ta szybkość
+Zwykły modem wysyła dane bit po bicie.
+WiC64 wysyła od razu cały bajt, przez
+osiem linii. Według autorów 50 KB
+trafia do C64 w około 2,5 sekundy.
+
+{zielony}Otwarty projekt
+Oprogramowanie i schemat są jawne,
+można go zbudować samemu.
+---
+{tlo czerwony}{wysokie}{bialy} WiC64: CO POTRAFI{38}2/4
+
+{zolty}*{bialy}{3}Uruchamia programy prosto
+{3}z internetu, bez dyskietki
+{zolty}*{bialy}{3}Portal WiC64: programy, czat,
+{3}wiadomości, gry dla wielu osób
+{zolty}*{bialy}{3}Radio z muzyką SID
+{zolty}*{bialy}{3}Mapy Google ze zdjęciami
+{3}satelitarnymi i Street View
+{zolty}*{bialy}{3}Baza CSDb: programy i dema
+{3}pobierane od razu na C64
+{zolty}*{bialy}{3}Telegazeta, także polska
+{zolty}*{bialy}{3}Dokładna godzina z sieci
+
+{zielony}Zmieniony KERNAL
+Po wymianie KERNAL-a na wersję WiC64
+zwykłe LOAD wczytuje program z adresu
+w internecie.
+---
+{tlo czerwony}{wysokie}{bialy} WiC64: FIRMWARE{38}3/4
+
+Są dwie osobne linie oprogramowania.
+
+{zielony}Firmware 2.x{bialy} - wic64.net
+{zolty}*{bialy}{3}Rozwija je WiC64 Team
+{zolty}*{bialy}{3}Kod źródłowy na GitHubie
+
+{zielony}Firmware 4.0{bialy} - wic64.de
+{zolty}*{bialy}{3}Napisał je od nowa KiWi
+{zolty}*{bialy}{3}Gry sieciowe do 4 osób z lobby
+{3}i listą najlepszych
+{zolty}*{bialy}{3}Zapamiętuje do 5 sieci WiFi
+{zolty}*{bialy}{3}Ustawienia przez przeglądarkę
+{zolty}*{bialy}{3}Obrazy D64 z sieci zapisuje
+{3}na prawdziwej dyskietce
+{zolty}*{bialy}{3}Telnet: BBS-y w 80 znakach
+
+Przejście z 2.x na 4.0 wymaga wgrania
+przez USB z komputera PC.
+---
+{tlo czerwony}{wysokie}{bialy} WiC64: DLA PROGRAMISTY{38}4/4
+
+Program wysyła krótkie polecenie,
+a moduł odsyła odpowiedź:
+{zolty}*{bialy}{3}pobierz stronę HTTP lub HTTPS
+{zolty}*{bialy}{3}wyślij dane na serwer (POST)
+{zolty}*{bialy}{3}otwórz połączenie TCP
+{zolty}*{bialy}{3}podaj godzinę, adres IP, sieci
+
+{zielony}Na co uważać
+{zolty}*{bialy}{3}Tylko WiFi 2,4 GHz.
+{zolty}*{bialy}{3}SX-64 wymaga przeróbki portu.
+{zolty}*{bialy}{3}Przed podłączeniem USB, gdy
+{3}moduł tkwi w C64, sprawdź diodę
+{3}na płytce ESP32. Bez niej można
+{3}uszkodzić komputer.
+{zolty}*{bialy}{3}Wiele programów działa na C128
+{3}tylko w trybie 64.
+{zolty}*{bialy}{3}Nie emuluje stacji dysków
+{3}ani cartridge'y.

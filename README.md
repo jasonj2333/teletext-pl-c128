@@ -111,7 +111,7 @@ w zmiennych środowiskowych `TASS` i `C1541`. Uwaga: budowanie tworzy dyskietki 
 
 Kanał 9 („Moja TG”) pokazuje pliki tekstowe z katalogu `strony/`. Nazwa pliku to numer strony, np. `100.txt` (100–899),
 kodowanie UTF-8. Wystarczy dodać albo zmienić plik, a potem nacisnąć R na C128. Strona ma 24 wiersze po 40 znaków.
-Podgląd: `index.php?k=9&s=100`; wypisuje też, co się nie zmieściło. Strony 100–140 to gotowy przykład.
+Podgląd: `index.php?k=9&s=100`; wypisuje też, co się nie zmieściło. Strony 100–240 to gotowy przykład.
 
 | Zapis | Działanie |
 |---|---|

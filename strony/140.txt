@@ -4,7 +4,7 @@ przyciski: 100 Start, 110 Kanał YT, 120 Projekt, 130 Carty
 Ta stacja to zwykłe pliki tekstowe
 w katalogu "strony" konwertera.
 
-{zolty}1{bialy}{3}Utwórz plik, na przykład 200.txt.
+{zolty}1{bialy}{3}Utwórz plik, na przykład 300.txt.
 {3}Nazwa to numer strony.
 {zolty}2{bialy}{3}Wpisz do 24 wierszy po 40 znaków.
 {zolty}3{bialy}{3}Kolory podaj w nawiasach

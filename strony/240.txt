@@ -1,0 +1,22 @@
+przyciski: 210 WiC64, 220 Ultimate, 230 TeensyROM, 200 Spis
+{tlo fioletowy}{wysokie}{bialy} PORÓWNANIE CARTÓW
+
+{blekitny}{17}WiC64{26}Ultim.{33}Teensy
+Miejsce{17}user port{27}expansion port
+Sieć{17}WiFi{26}kabel*{33}kabel
+Stacja dysków{17}{czerwony}nie{26}{zielony}tak{33}{czerwony}nie
+Szybkie PRG{17}{zielony}z sieci{26}tak{33}tak
+Cartridge CRT{17}{czerwony}nie{26}{zielony}tak{33}tak
+Freezery{17}{czerwony}nie{26}{zielony}tak{33}{zolty}plus
+REU{17}{czerwony}nie{26}{zielony}16 MB{33}{zolty}plus
+Magnetofon{17}{czerwony}nie{26}{zielony}tak**{33}{czerwony}nie
+Dodatkowy SID{17}{czerwony}nie{26}{zielony}tak{33}{czerwony}nie
+MIDI przez USB{17}{czerwony}nie{26}nie{33}{zielony}tak
+Modem do BBS{17}{zolty}program{26}{zielony}tak{33}tak
+
+{zolty}plus{bialy}{9}tylko TeensyROM+
+{zolty}program{bialy}{9}własny program Telnet
+{zolty}*{bialy}{9}II+L może mieć też WiFi
+{zolty}**{bialy}{9}z osobną przejściówką
+
+WiC64 zajmuje inny port niż pozostałe.

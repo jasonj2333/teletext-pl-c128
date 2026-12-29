@@ -24,4 +24,5 @@ przyciski: 110 Kanał YT, 120 Projekt, 130 Carty, 140 Zrób sam
  Na czym się opiera{36}{zolty}123
 
 {blekitny} CARTY Z INTERNETEM
- WiC64, Ultimate II+, TeensyROM{36}{zolty}130
+ Jak pobierają telegazetę{36}{zolty}130
+ Opisy i możliwości cartów{36}{zolty}200

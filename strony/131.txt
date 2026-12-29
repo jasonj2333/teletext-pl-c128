@@ -1,7 +1,7 @@
 przyciski: 130 Carty, 132 Ultimate, 133 TeensyROM, 100 Start
 {tlo czerwony}{wysokie}{bialy} WiC64
 
-Moduł w porcie użytkownika (userport),
+Moduł w porcie użytkownika (user port),
 z własnym procesorem i WiFi.
 
 {zielony}Jak pobiera stronę

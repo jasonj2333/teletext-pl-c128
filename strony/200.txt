@@ -1,0 +1,23 @@
+przyciski: 210 WiC64, 220 Ultimate, 230 TeensyROM, 100 Start
+{tlo fioletowy}{wysokie}{bialy} CARTY DO C64 I C128
+
+Trzy nowoczesne dodatki do starych
+komputerów Commodore. Opisy mają kilka
+podstron: przełącza je klawisz {zolty}+{bialy}.
+
+{tlo czerwony}{bialy} WiC64 {tlo czarny}{36}{zolty}210
+{blekitny}Okno na internet
+WiFi w user porcie: programy,
+gry sieciowe, czat i mapy.
+
+{tlo zielony}{czarny} Ultimate II+ {tlo czarny}{36}{zolty}220
+{blekitny}Stacja dysków i wiele więcej
+Wierna emulacja stacji, cartridge,
+pamięć REU, drugi SID, magnetofon.
+
+{tlo zolty}{czarny} TeensyROM {tlo czarny}{36}{zolty}230
+{blekitny}Szybkie uruchamianie i muzyka
+Programy z karty SD i pendrive,
+MIDI, odtwarzacz SID, modem.
+
+Porównanie w tabeli{36}{zolty}240

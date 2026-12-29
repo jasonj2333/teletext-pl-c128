@@ -1,0 +1,106 @@
+przyciski: 200 Spis, 210 WiC64, 220 Ultimate, 240 Tabela
+{tlo zolty}{wysokie}{czarny} TEENSYROM: CO TO JEST{38}1/5
+
+Cartridge do C64 i C128 na bazie płytki
+Teensy 4.1. Autor: Travis Smith.
+Projekt jest otwarty.
+
+{zielony}Budowa
+{zolty}*{bialy}{3}Procesor taktowany 816 MHz
+{zolty}*{bialy}{3}Gniazdo karty SD
+{zolty}*{bialy}{3}USB na pendrive i urządzenia
+{zolty}*{bialy}{3}Drugie USB do połączenia z PC
+{zolty}*{bialy}{3}Sieć Ethernet
+{zolty}*{bialy}{3}Przycisk powrotu do menu
+
+{zielony}Dwie wersje
+{zolty}TeensyROM{bialy} - pierwsza, można ją
+zlutować samemu.
+{zolty}TeensyROM+{bialy} - nowsza, umie więcej.
+Co dokładnie, jest na stronie 5/5.
+---
+{tlo zolty}{wysokie}{czarny} TEENSYROM: PLIKI{38}2/5
+
+{zielony}Programy
+{zolty}*{bialy}{3}PRG i P00: wczytanie w mgnieniu
+{3}oka i start
+{zolty}*{bialy}{3}Programy C128 same uruchamiają
+{3}tryb 128
+{zolty}*{bialy}{3}D64, D71, D81: tylko pojedynczy
+{3}program z obrazu
+
+{zielony}Cartridge CRT
+EasyFlash, Magic Desk, Ocean, GMod2,
+Epyx Fast Load, zwykłe 8 i 16 KB
+
+{zielony}Do oglądania i słuchania
+Pliki SID, obrazki Koala i Art Studio,
+teksty i grafika PETSCII
+
+{zielony}Dodatki
+Rozpakowuje ZIP, startuje wybrany
+program po włączeniu, ma w pamięci
+własne gry i narzędzia.
+---
+{tlo zolty}{wysokie}{czarny} TEENSYROM: MUZYKA, STEROWANIE{38}3/5
+
+{zielony}MIDI
+{zolty}*{bialy}{3}Klawiatura MIDI na USB gra
+{3}na układzie SID
+{zolty}*{bialy}{3}Udaje cztery znane interfejsy
+{3}MIDI, działa z Cynthcartem
+{zolty}*{bialy}{3}PC może grać na SID-zie C64
+{3}na żywo (ASID)
+
+{zielony}Karty NFC
+Przykładasz kartę do czytnika i gra się
+uruchamia. Czytnik kupuje się osobno.
+
+{zielony}Zdalnie z komputera
+TeensyROM Suite wysyła i uruchamia
+pliki z PC, przez USB albo sieć.
+
+{zielony}Nowe polecenia w Basicu
+TLOAD, TSAVE i TDIR: szybki odczyt
+i zapis na karcie SD lub pendrive
+---
+{tlo zolty}{wysokie}{czarny} TEENSYROM: SIEĆ I GEOS{38}4/5
+
+{zielony}Modem
+Udaje cartridge SwiftLink i Turbo232.
+Działa z programami CCGMS, StrikeTerm
+i DesTerm128. CCGMS jest w zestawie.
+
+{zielony}Przeglądarka stron
+Tekstowa, z wyszukiwarką, zakładkami
+i pobieraniem plików na SD lub USB.
+Strony https tylko przez FrogFind.
+
+{zielony}Zegar
+Ustawia godzinę z internetu.
+
+{zielony}GEOS 64 i GEOS 128
+Uruchamia GEOS z obrazu D81 na karcie
+SD, bez stacji dysków. Dodaje myszkę
+USB i pamięć GeoRAM do 512 KB.
+Obraz GEOS trzeba mieć własny.
+---
+{tlo zolty}{wysokie}{czarny} TEENSYROM: WERSJA Z PLUSEM{38}5/5
+
+{zielony}Tylko TeensyROM+
+{zolty}*{bialy}{3}Pamięć REU 512 KB, a z kartą SD
+{3}nawet do 16 MB
+{zolty}*{bialy}{3}Action Replay, Retro Replay,
+{3}Final Cartridge III i inne
+{zolty}*{bialy}{3}Własny KERNAL bez przeróbek
+{zolty}*{bialy}{3}Zegar z baterią
+{zolty}*{bialy}{3}Rozszerzenia, np. gry z NES,
+{3}Game Boy i Doom
+
+{zielony}Na co uważać
+{zolty}*{bialy}{3}To nie stacja dysków: gry
+{3}z kilku plików na D64 nie ruszą.
+{zolty}*{bialy}{3}Pliki CRT ponad 850 KB nie działają
+{3}na większości C128.
+{zolty}*{bialy}{3}Naraz działa jedna funkcja
+{3}Special IO, np. modem albo MIDI.

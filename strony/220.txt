@@ -1,0 +1,105 @@
+przyciski: 200 Spis, 210 WiC64, 230 TeensyROM, 240 Tabela
+{tlo zielony}{wysokie}{czarny} ULTIMATE II+: CO TO JEST{38}1/5
+
+Cartridge, który zastępuje całą półkę
+sprzętu. Konstruktor: Gideon Zweijtzer
+z Holandii.
+
+{zielony}Budowa
+{zolty}*{bialy}{3}Układ FPGA: naśladuje sprzęt,
+{3}a nie tylko program
+{zolty}*{bialy}{3}Trzy gniazda USB
+{zolty}*{bialy}{3}Sieć Ethernet 100 Mbit
+{zolty}*{bialy}{3}Wejście i wyjście dźwięku
+{3}stereo, mały głośnik
+{zolty}*{bialy}{3}Zegar z podtrzymaniem bateryjnym
+{zolty}*{bialy}{3}Trzy przyciski: freezer, menu,
+{3}reset
+
+{zielony}Wersja II+L
+Nowsza, z układem firmy Lattice. Może
+mieć moduł WiFi.
+---
+{tlo zielony}{wysokie}{czarny} ULTIMATE II+: DYSKI, TAŚMY{38}2/5
+
+{zielony}Dwie stacje dysków
+{zolty}*{bialy}{3}Dokładne kopie 1541, 1571 i 1581
+{zolty}*{bialy}{3}Obrazy D64, G64, D71, G71, D81
+{zolty}*{bialy}{3}Zapis trafia do pliku obrazu
+{zolty}*{bialy}{3}Działają też trudne dema i gry
+{3}z zabezpieczeniami
+{zolty}*{bialy}{3}Zmiana dyskietki przyciskiem
+{zolty}*{bialy}{3}Głośnik gra dźwięki stacji
+
+{zielony}Magnetofon
+{zolty}*{bialy}{3}Odtwarza i nagrywa pliki TAP
+{zolty}*{bialy}{3}Zapisze TAP na prawdziwą kasetę
+{zolty}*{bialy}{3}Potrzebna osobna przejściówka
+
+{zielony}Szybkie wczytywanie
+Pojedyncze programy PRG trafiają wprost
+do pamięci, także z wnętrza D64 i T64.
+---
+{tlo zielony}{wysokie}{czarny} ULTIMATE II+: ROZSZERZENIA{38}3/5
+
+{zielony}Cartridge z plików CRT
+Action Replay, Final Cartridge III,
+Retro Replay, Super Snapshot, Epyx,
+EasyFlash, KCS Power i wiele innych
+
+{zielony}Pamięć REU
+Od 128 KB do 16 MB, razem z częścią
+cartridge'y
+
+{zielony}Dźwięk
+{zolty}*{bialy}{3}Dwa dodatkowe układy SID
+{zolty}*{bialy}{3}Odtwarzacz plików SID i MOD
+{zolty}*{bialy}{3}Próbki do 16 bitów i 48 kHz
+
+{zielony}Drukarka
+Wydruk z C64 zapisuje jako obrazek PNG.
+
+{zielony}Inne
+Własny KERNAL i ROM stacji, zegar,
+wbudowany monitor kodu maszynowego
+---
+{tlo zielony}{wysokie}{czarny} ULTIMATE II+: SIEĆ{38}4/5
+
+{zolty}*{bialy}{3}FTP: pliki z komputera PC prosto
+{3}na pendrive w carcie
+{zolty}*{bialy}{3}Telnet: menu carta na ekranie PC,
+{3}zmiana dyskietki w trakcie gry
+{zolty}*{bialy}{3}Sterowanie przez przeglądarkę
+{3}i własne programy (REST API)
+{zolty}*{bialy}{3}Klient FTP: pliki z obcych
+{3}serwerów
+{zolty}*{bialy}{3}Modem: BBS-y w programach takich
+{3}jak CCGMS, także odbieranie
+{3}połączeń
+
+{zielony}Command Interface
+Program na C64 może sam zlecać cartowi
+pracę: czytać pliki, ładować REU
+i łączyć się z siecią. Od firmware 3.15
+cart sam obsługuje też zapytania HTTP.
+---
+{tlo zielony}{wysokie}{czarny} ULTIMATE II+ W C128{38}5/5
+
+{zielony}W trybie 128 działają
+{zolty}*{bialy}{3}wirtualne stacje dysków
+{zolty}*{bialy}{3}pamięć REU
+{zolty}*{bialy}{3}dźwięk
+{zolty}*{bialy}{3}sieć i Command Interface
+
+{zielony}Na co uważać
+{zolty}*{bialy}{3}Run, Load i DMA z menu zawsze
+{3}przełączają w tryb 64. W trybie
+{3}128 używaj Mount Disk.
+{zolty}*{bialy}{3}Podmiana KERNAL-a nie działa
+{3}poprawnie w C128.
+{zolty}*{bialy}{3}W C128D wbudowana stacja może
+{3}przeszkadzać niektórym demom.
+{zolty}*{bialy}{3}Gdy C128D nie startuje w trybie
+{3}128, naciśnij reset na carcie.
+
+{blekitny}Źródło uwag o C128: bartsplace.net
